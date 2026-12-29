@@ -1,0 +1,35 @@
+{% load static i18n %}{% url 'catalog:home' as home_url %}
+<header class="navbar" data-navbar>
+  <div class="navbar__inner wrap">
+    <a class="brand" href="{{ home_url }}" aria-label="KE Candles">
+      <img src="{% static 'img/logo.webp' %}" width="48" height="48" alt="">
+      <span>KE Candles</span>
+    </a>
+    <nav class="navbar__menu" id="menu" data-menu aria-label="{% trans 'Main menu' %}">
+      <a href="{{ home_url }}#catalog">{% trans "Catalogue" %}</a>
+      <a href="{{ home_url }}#gift">{% trans "Gift boxes" %}</a>
+      <a href="{{ home_url }}#order">{% trans "How to order" %}</a>
+      <a href="{{ home_url }}#about">{% trans "About us" %}</a>
+      {% include "partials/languages.html" %}
+    </nav>
+    <div class="navbar__tools">
+      {% if site.show_snow %}
+      <button class="icon-button" type="button" data-snow-toggle aria-pressed="{% if snow_off %}false{% else %}true{% endif %}" aria-label="{% trans 'Falling snow' %}" title="{% trans 'Falling snow' %}">
+        <svg class="icon"><use href="#i-snow"/></svg>
+      </button>
+      {% endif %}
+      <button class="icon-button" type="button" data-theme-toggle aria-label="{% trans 'Switch light and dark theme' %}" title="{% trans 'Switch light and dark theme' %}">
+        <svg class="icon icon--sun"><use href="#i-sun"/></svg>
+        <svg class="icon icon--moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="icon-button cart-link" href="{% url 'cart:show' %}" data-cart-link aria-label="{% trans 'Basket' %}" title="{% trans 'Basket' %}">
+        <svg class="icon"><use href="#i-cart"/></svg>
+        <span class="cart-link__count" data-cart-count{% if not cart_count %} hidden{% endif %}>{{ cart_count }}</span>
+      </a>
+      <button class="icon-button navbar__burger" type="button" data-menu-toggle aria-controls="menu" aria-expanded="false" aria-label="{% trans 'Menu' %}">
+        <svg class="icon icon--open"><use href="#i-menu"/></svg>
+        <svg class="icon icon--close"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

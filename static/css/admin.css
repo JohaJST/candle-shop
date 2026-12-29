@@ -1,0 +1,22 @@
+/* Фирменные цвета поверх стандартной админки Django */
+:root, html[data-theme="light"] {
+  --primary: #6e2438; --secondary: #3a131f; --accent: #e0b888; --primary-fg: #fdf5f0;
+  --header-bg: #211817; --header-color: #f3e8dc; --header-branding-color: #e0b888; --header-link-color: #f3e8dc;
+  --breadcrumbs-bg: #6e2438; --breadcrumbs-fg: #ecd3c6; --breadcrumbs-link-fg: #fff;
+  --link-fg: #6e2438; --link-hover-color: #8a3149; --link-selected-fg: #6e2438;
+  --button-bg: #5b4a48; --button-hover-bg: #453735; --default-button-bg: #8a2c46; --default-button-hover-bg: #6e2438;
+  --selected-row: #f7ecdf; --selected-bg: #f3e8e4;
+}
+html[data-theme="dark"] {
+  --primary: #a24a60; --body-bg: #15100f; --darkened-bg: #211817; --link-fg: #e0b888; --link-hover-color: #efcda3; --link-selected-fg: #e0b888;
+  --selected-row: #33251c; --selected-bg: #2c2120; --hairline-color: #33272a; --border-color: #4a3a3a;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"], html:not([data-theme]) {
+    --primary: #a24a60; --body-bg: #15100f; --darkened-bg: #211817; --link-fg: #e0b888; --link-hover-color: #efcda3; --link-selected-fg: #e0b888;
+    --selected-row: #33251c; --selected-bg: #2c2120; --hairline-color: #33272a; --border-color: #4a3a3a;
+  }
+}
+#site-name a { display: flex; align-items: center; gap: .6rem; }
+.ke-thumb { width: 48px; height: 60px; object-fit: cover; border-radius: 24px 24px 4px 4px; }
+.inline-group .ke-thumb { width: 64px; height: 80px; }

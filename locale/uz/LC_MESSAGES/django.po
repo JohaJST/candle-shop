@@ -1,0 +1,650 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: KE Candles\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 00:09+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: .\apps\cart\order.py:13
+msgid "Hello! I would like to order:"
+msgstr "Assalomu alaykum! Buyurtma bermoqchiman:"
+
+#: .\apps\cart\order.py:17
+#, python-format
+msgid "Total: %(total)s"
+msgstr "Jami: %(total)s"
+
+#: .\apps\cart\views.py:46
+msgid "The basket is full. Remove something first."
+msgstr "Savat to‘ldi. Avval biror narsani olib tashlang."
+
+#: .\apps\cart\views.py:50
+msgid "Added to basket"
+msgstr "Savatga qo‘shildi"
+
+#: .\apps\catalog\admin.py:24
+msgid "Preview"
+msgstr "Ko‘rinishi"
+
+#: .\apps\catalog\admin.py:44
+msgid "Name, description, category or option in any language"
+msgstr "Istalgan tildagi nom, tavsif, turkum yoki variant"
+
+#: .\apps\catalog\admin.py:55
+msgid "Dates"
+msgstr "Sanalar"
+
+#: .\apps\catalog\admin.py:65 .\apps\catalog\models.py:172
+#: .\apps\catalog\models.py:199
+msgid "Photo"
+msgstr "Rasm"
+
+#: .\apps\catalog\admin.py:69
+msgid "Price"
+msgstr "Narx"
+
+#: .\apps\catalog\admin.py:81
+#, python-format
+msgid "%(count)d product updated."
+msgid_plural "%(count)d products updated."
+msgstr[0] "%(count)d ta mahsulot yangilandi."
+
+#: .\apps\catalog\admin.py:84
+msgid "Show on site"
+msgstr "Saytda ko‘rsatish"
+
+#: .\apps\catalog\admin.py:88
+msgid "Hide from site"
+msgstr "Saytdan yashirish"
+
+#: .\apps\catalog\admin.py:105 .\apps\catalog\models.py:102
+msgid "Products"
+msgstr "Mahsulotlar"
+
+#: .\apps\catalog\admin.py:128 .\apps\catalog\models.py:58
+msgid "Colour"
+msgstr "Rang"
+
+#: .\apps\catalog\apps.py:7 .\templates\catalog\detail.html:14
+#: .\templates\catalog\home.html:28 .\templates\partials\footer.html:6
+#: .\templates\partials\navbar.html:9
+msgid "Catalogue"
+msgstr "Katalog"
+
+#: .\apps\catalog\images.py:22
+msgid "The image must be smaller than 5 MB."
+msgstr "Rasm 5 MB dan kichik bo‘lishi kerak."
+
+#: .\apps\catalog\images.py:32
+msgid "Upload a JPG, PNG or WebP photo."
+msgstr "JPG, PNG yoki WebP rasm yuklang."
+
+#: .\apps\catalog\models.py:17 .\apps\catalog\models.py:38
+#: .\apps\catalog\models.py:55 .\apps\catalog\models.py:84
+msgid "Name"
+msgstr "Nomi"
+
+#: .\apps\catalog\models.py:18
+msgid "Slug"
+msgstr "Manzil (slug)"
+
+#: .\apps\catalog\models.py:19 .\apps\catalog\models.py:42
+#: .\apps\catalog\models.py:60 .\apps\catalog\models.py:93
+#: .\apps\catalog\models.py:196
+msgid "Order"
+msgstr "Tartib"
+
+#: .\apps\catalog\models.py:20 .\apps\catalog\models.py:92
+msgid "Shown on site"
+msgstr "Saytda ko‘rinadi"
+
+#: .\apps\catalog\models.py:23 .\apps\catalog\models.py:83
+#: .\templates\catalog\_filters.html:22
+msgid "Category"
+msgstr "Turkum"
+
+#: .\apps\catalog\models.py:24
+msgid "Categories"
+msgstr "Turkumlar"
+
+#: .\apps\catalog\models.py:35
+msgid "Buttons"
+msgstr "Tugmalar"
+
+#: .\apps\catalog\models.py:36
+msgid "Colour circles"
+msgstr "Rangli doirachalar"
+
+#: .\apps\catalog\models.py:39
+msgid "Code"
+msgstr "Kod"
+
+#: .\apps\catalog\models.py:40
+msgid "Display"
+msgstr "Ko‘rinish"
+
+#: .\apps\catalog\models.py:41
+msgid "Use as catalogue filter"
+msgstr "Katalog filtri sifatida ishlatish"
+
+#: .\apps\catalog\models.py:45 .\apps\catalog\models.py:54
+msgid "Option type"
+msgstr "Variant turi"
+
+#: .\apps\catalog\models.py:46
+msgid "Option types"
+msgstr "Variant turlari"
+
+#: .\apps\catalog\models.py:56
+msgid "Note"
+msgstr "Izoh"
+
+#: .\apps\catalog\models.py:63 .\apps\catalog\models.py:155
+msgid "Option"
+msgstr "Variant"
+
+#: .\apps\catalog\models.py:64
+msgid "Options"
+msgstr "Variantlar"
+
+#: .\apps\catalog\models.py:85
+msgid "Short description"
+msgstr "Qisqa tavsif"
+
+#: .\apps\catalog\models.py:86
+msgid "Description"
+msgstr "Tavsif"
+
+#: .\apps\catalog\models.py:87 .\templates\catalog\_filters.html:48
+msgid "Price, sum"
+msgstr "Narx, so‘m"
+
+#: .\apps\catalog\models.py:88
+msgid "Volume, ml"
+msgstr "Hajmi, ml"
+
+#: .\apps\catalog\models.py:89
+msgid "Burning time, hours"
+msgstr "Yonish vaqti, soat"
+
+#: .\apps\catalog\models.py:90 .\templates\catalog\_card.html:6
+msgid "New"
+msgstr "Yangi"
+
+#: .\apps\catalog\models.py:91
+msgid "Available to order"
+msgstr "Buyurtma berish mumkin"
+
+#: .\apps\catalog\models.py:94
+msgid "Created"
+msgstr "Yaratilgan"
+
+#: .\apps\catalog\models.py:95
+msgid "Updated"
+msgstr "O‘zgartirilgan"
+
+#: .\apps\catalog\models.py:101 .\apps\catalog\models.py:154
+#: .\apps\catalog\models.py:170
+msgid "Product"
+msgstr "Mahsulot"
+
+#: .\apps\catalog\models.py:156
+msgid "Extra price, sum"
+msgstr "Qo‘shimcha narx, so‘m"
+
+#: .\apps\catalog\models.py:157
+msgid "Selected by default"
+msgstr "Boshidan tanlangan"
+
+#: .\apps\catalog\models.py:160
+msgid "Product option"
+msgstr "Mahsulot varianti"
+
+#: .\apps\catalog\models.py:161
+msgid "Product options"
+msgstr "Mahsulot variantlari"
+
+#: .\apps\catalog\models.py:189
+msgid "Show for option"
+msgstr "Variant uchun ko‘rsatish"
+
+#: .\apps\catalog\models.py:190
+msgid "The photo opens when the customer picks this option"
+msgstr "Xaridor shu variantni tanlaganda rasm ochiladi"
+
+#: .\apps\catalog\models.py:193
+#, python-format
+msgid "Wick, % from left"
+msgstr "Pilik, chapdan %"
+
+#: .\apps\catalog\models.py:193
+msgid "Where the flame burns on the photo"
+msgstr "Rasmda alanga yonadigan joy"
+
+#: .\apps\catalog\models.py:195
+#, python-format
+msgid "Wick, % from top"
+msgstr "Pilik, yuqoridan %"
+
+#: .\apps\catalog\models.py:200
+msgid "Photos"
+msgstr "Rasmlar"
+
+#: .\apps\catalog\models.py:212
+msgid "Fill in both wick coordinates or leave both empty."
+msgstr ""
+"Pilikning ikkala koordinatasini to‘ldiring yoki ikkalasini ham bo‘sh "
+"qoldiring."
+
+#: .\apps\catalog\views.py:12
+msgid "Our choice"
+msgstr "Bizning tanlov"
+
+#: .\apps\catalog\views.py:13
+msgid "Newest"
+msgstr "Avval yangilari"
+
+#: .\apps\catalog\views.py:14
+msgid "Price: low to high"
+msgstr "Avval arzonlari"
+
+#: .\apps\catalog\views.py:15
+msgid "Price: high to low"
+msgstr "Avval qimmatlari"
+
+#: .\apps\core\admin.py:11
+msgid "Shop management"
+msgstr "Do‘kon boshqaruvi"
+
+#: .\apps\core\apps.py:7
+msgid "Site"
+msgstr "Sayt"
+
+#: .\apps\core\models.py:9
+msgid "Greeting title"
+msgstr "Salomlashuv sarlavhasi"
+
+#: .\apps\core\models.py:10
+msgid "Greeting text"
+msgstr "Salomlashuv matni"
+
+#: .\apps\core\models.py:11
+msgid "About title"
+msgstr "«Biz haqimizda» sarlavhasi"
+
+#: .\apps\core\models.py:12
+msgid "About text"
+msgstr "«Biz haqimizda» matni"
+
+#: .\apps\core\models.py:13
+msgid "Delivery terms"
+msgstr "Yetkazib berish shartlari"
+
+#: .\apps\core\models.py:14 .\templates\catalog\detail.html:90
+msgid "Candle care"
+msgstr "Shamni parvarish qilish"
+
+#: .\apps\core\models.py:15
+msgid "City"
+msgstr "Shahar"
+
+#: .\apps\core\models.py:16 .\templates\partials\footer.html:13
+msgid "Telegram channel"
+msgstr "Telegram kanal"
+
+#: .\apps\core\models.py:18
+msgid "Telegram username for orders"
+msgstr "Buyurtmalar uchun Telegram"
+
+#: .\apps\core\models.py:21
+msgid "Without @"
+msgstr "@ belgisisiz"
+
+#: .\apps\core\models.py:23 .\templates\partials\navbar.html:17
+msgid "Falling snow"
+msgstr "Yog‘ayotgan qor"
+
+#: .\apps\core\models.py:26 .\apps\core\models.py:27
+msgid "Site settings"
+msgstr "Sayt sozlamalari"
+
+#: .\apps\core\templatetags\money.py:9
+#, python-format
+msgid "%(amount)s sum"
+msgstr "%(amount)s so‘m"
+
+#: .\config\settings\base.py:89
+msgid "Uzbek"
+msgstr "O‘zbekcha"
+
+#: .\config\settings\base.py:89
+msgid "Russian"
+msgstr "Ruscha"
+
+#: .\config\settings\base.py:89
+msgid "English"
+msgstr "Inglizcha"
+
+#: .\templates\404.html:6
+msgid "This page has burned out"
+msgstr "Bu sahifa yonib tugagan"
+
+#: .\templates\404.html:7
+msgid "The address has changed, or the candle is no longer sold."
+msgstr "Manzil o‘zgargan yoki bu sham endi sotilmaydi."
+
+#: .\templates\404.html:8 .\templates\cart\_contents.html:43
+msgid "Go to the catalogue"
+msgstr "Katalogga o‘tish"
+
+#: .\templates\base.html:6
+msgid "handmade scented candles"
+msgstr "mualliflik xushbo‘y shamlari"
+
+#: .\templates\base.html:26
+msgid "Skip to content"
+msgstr "Asosiy qismga o‘tish"
+
+#: .\templates\base.html:32
+msgid "Something went wrong. Please try again."
+msgstr "Xatolik yuz berdi. Yana urinib ko‘ring."
+
+#: .\templates\base.html:34
+msgid "Open basket"
+msgstr "Savatni ochish"
+
+#: .\templates\cart\_contents.html:16 .\templates\catalog\detail.html:68
+msgid "Decrease"
+msgstr "Kamaytirish"
+
+#: .\templates\cart\_contents.html:17 .\templates\catalog\detail.html:69
+msgid "Quantity"
+msgstr "Soni"
+
+#: .\templates\cart\_contents.html:18 .\templates\catalog\detail.html:70
+msgid "Increase"
+msgstr "Ko‘paytirish"
+
+#: .\templates\cart\_contents.html:20
+#, python-format
+msgid "Remove “%(name)s”"
+msgstr "«%(name)s»ni olib tashlash"
+
+#: .\templates\cart\_contents.html:28
+msgid "Total"
+msgstr "Jami"
+
+#: .\templates\cart\_contents.html:29
+msgid "Delivery is agreed separately in Telegram."
+msgstr "Yetkazib berishni Telegramda alohida kelishamiz."
+
+#: .\templates\cart\_contents.html:31
+msgid "Wish for the card"
+msgstr "Otkritka uchun tilak"
+
+#: .\templates\cart\_contents.html:32
+msgid "Card"
+msgstr "Otkritka"
+
+#: .\templates\cart\_contents.html:32
+msgid "For example: Happy New Year, Mum!"
+msgstr "Masalan: Yangi yil muborak, oyijon!"
+
+#: .\templates\cart\_contents.html:34
+msgid "Order on Telegram"
+msgstr "Telegramda buyurtma berish"
+
+#: .\templates\cart\_contents.html:35
+msgid "Order text copied"
+msgstr "Buyurtma matni nusxalandi"
+
+#: .\templates\cart\_contents.html:35
+msgid "Copy the order text"
+msgstr "Buyurtma matnini nusxalash"
+
+#: .\templates\cart\_contents.html:36
+msgid "What will be sent"
+msgstr "Nima yuboriladi"
+
+#: .\templates\cart\_contents.html:41
+msgid "Your basket is empty"
+msgstr "Savat bo‘sh"
+
+#: .\templates\cart\_contents.html:42
+msgid "Choose a candle, and it will wait for you here."
+msgstr "Sham tanlang, u sizni shu yerda kutadi."
+
+#: .\templates\cart\cart.html:4 .\templates\cart\cart.html:9
+#: .\templates\partials\navbar.html:25
+msgid "Basket"
+msgstr "Savat"
+
+#: .\templates\catalog\_card.html:6 .\templates\catalog\detail.html:74
+msgid "Sold out"
+msgstr "Sotuvda yo‘q"
+
+#: .\templates\catalog\_card.html:12
+#, python-format
+msgid "from %(price)s"
+msgstr "%(price)sdan"
+
+#: .\templates\catalog\_card.html:16
+#, python-format
+msgid "Add “%(name)s” to basket"
+msgstr "«%(name)s»ni savatga qo‘shish"
+
+#: .\templates\catalog\_card.html:16 .\templates\catalog\detail.html:72
+msgid "Add to basket"
+msgstr "Savatga qo‘shish"
+
+#: .\templates\catalog\_filters.html:6
+msgid "Search candles"
+msgstr "Sham qidirish"
+
+#: .\templates\catalog\_filters.html:7
+msgid "Rose, cinnamon, gift…"
+msgstr "Atirgul, dolchin, sovg‘a…"
+
+#: .\templates\catalog\_filters.html:10
+msgid "Sort by"
+msgstr "Saralash"
+
+#: .\templates\catalog\_filters.html:16 .\templates\catalog\_filters.html:31
+msgid "Filters"
+msgstr "Filtrlar"
+
+#: .\templates\catalog\_filters.html:23
+msgid "All candles"
+msgstr "Barcha shamlar"
+
+#: .\templates\catalog\_filters.html:32
+msgid "Close"
+msgstr "Yopish"
+
+#: .\templates\catalog\_filters.html:50
+msgid "Price from"
+msgstr "Eng past narx"
+
+#: .\templates\catalog\_filters.html:50
+msgid "from"
+msgstr "dan"
+
+#: .\templates\catalog\_filters.html:51
+msgid "Price to"
+msgstr "Eng yuqori narx"
+
+#: .\templates\catalog\_filters.html:51
+msgid "to"
+msgstr "gacha"
+
+#: .\templates\catalog\_filters.html:55
+msgid "Reset"
+msgstr "Tozalash"
+
+#: .\templates\catalog\_filters.html:56
+msgid "Show candles"
+msgstr "Shamlarni ko‘rsatish"
+
+#: .\templates\catalog\_results.html:2
+#, python-format
+msgid "%(n)s candle"
+msgid_plural "%(n)s candles"
+msgstr[0] "%(n)s ta sham"
+
+#: .\templates\catalog\_results.html:9
+msgid "No candles match these filters"
+msgstr "Bunday sham topilmadi"
+
+#: .\templates\catalog\_results.html:10
+msgid "Try another word or remove some of the filters."
+msgstr "Boshqa so‘z yozing yoki filtrlarning bir qismini olib tashlang."
+
+#: .\templates\catalog\_results.html:11
+msgid "Show all candles"
+msgstr "Barcha shamlarni ko‘rsatish"
+
+#: .\templates\catalog\_results.html:15
+msgid "Pages"
+msgstr "Sahifalar"
+
+#: .\templates\catalog\detail.html:13
+msgid "Breadcrumbs"
+msgstr "Sayt bo‘ylab yo‘l"
+
+#: .\templates\catalog\detail.html:31
+#, python-format
+msgid "Photo %(n)s"
+msgstr "%(n)s-rasm"
+
+#: .\templates\catalog\detail.html:35
+msgid "Blow out"
+msgstr "O‘chirish"
+
+#: .\templates\catalog\detail.html:35 .\templates\catalog\detail.html:36
+msgid "Light the candle"
+msgstr "Shamni yoqish"
+
+#: .\templates\catalog\detail.html:83
+msgid "Volume"
+msgstr "Hajmi"
+
+#: .\templates\catalog\detail.html:83
+#, python-format
+msgid "%(n)s ml"
+msgstr "%(n)s ml"
+
+#: .\templates\catalog\detail.html:84
+msgid "Burning time"
+msgstr "Yonish vaqti"
+
+#: .\templates\catalog\detail.html:84
+#, python-format
+msgid "%(n)s h"
+msgstr "%(n)s soat"
+
+#: .\templates\catalog\detail.html:89 .\templates\catalog\home.html:66
+msgid "Delivery"
+msgstr "Yetkazib berish"
+
+#: .\templates\catalog\detail.html:96
+msgid "You may also like"
+msgstr "Sizga yoqishi mumkin"
+
+#: .\templates\catalog\home.html:11 .\templates\catalog\home.html:61
+msgid "Choose a candle"
+msgstr "Sham tanlash"
+
+#: .\templates\catalog\home.html:17
+msgid "Blow out or light the candle"
+msgstr "Shamni o‘chirish yoki yoqish"
+
+#: .\templates\catalog\home.html:19
+msgid "Pinecone candle next to a KE Candles gift box"
+msgstr "KE Candles sovg‘a qutisi yonidagi g‘udda shaklidagi sham"
+
+#: .\templates\catalog\home.html:23
+msgid "Touch the candle to blow it out"
+msgstr "O‘chirish uchun shamga bosing"
+
+#: .\templates\catalog\home.html:23
+msgid "Touch it again to light it"
+msgstr "Yoqish uchun yana bosing"
+
+#: .\templates\catalog\home.html:50
+msgid "Build a box"
+msgstr "Quti yig‘ish"
+
+#: .\templates\catalog\home.html:59 .\templates\partials\footer.html:8
+#: .\templates\partials\navbar.html:11
+msgid "How to order"
+msgstr "Qanday buyurtma beriladi"
+
+#: .\templates\catalog\home.html:61
+msgid "Pick the colour, the flower and the scent on the candle page."
+msgstr "Sham sahifasida rang, gul va hidni belgilang."
+
+#: .\templates\catalog\home.html:62
+msgid "Fill the basket"
+msgstr "Savatni to‘ldirish"
+
+#: .\templates\catalog\home.html:62
+msgid "Check the quantity and add a wish for the card."
+msgstr "Sonini tekshiring va otkritka uchun tilak qo‘shing."
+
+#: .\templates\catalog\home.html:63
+msgid "Send it on Telegram"
+msgstr "Telegramga yuborish"
+
+#: .\templates\catalog\home.html:63
+msgid "The order text is ready. We will reply and agree on delivery."
+msgstr ""
+"Buyurtma matni tayyor bo‘ladi. Biz javob berib, yetkazib berishni "
+"kelishamiz."
+
+#: .\templates\catalog\home.html:76
+msgid "With love, KE Candles"
+msgstr "Mehr bilan, KE Candles"
+
+#: .\templates\catalog\home.html:77
+msgid "Follow us on Telegram"
+msgstr "Telegram kanalimiz"
+
+#: .\templates\partials\footer.html:5
+msgid "Footer menu"
+msgstr "Sahifa pastidagi menyu"
+
+#: .\templates\partials\footer.html:7 .\templates\partials\navbar.html:10
+msgid "Gift boxes"
+msgstr "Sovg‘a qutilari"
+
+#: .\templates\partials\footer.html:9 .\templates\partials\navbar.html:12
+msgid "About us"
+msgstr "Biz haqimizda"
+
+#: .\templates\partials\languages.html:2
+msgid "Language"
+msgstr "Til"
+
+#: .\templates\partials\navbar.html:8
+msgid "Main menu"
+msgstr "Asosiy menyu"
+
+#: .\templates\partials\navbar.html:21
+msgid "Switch light and dark theme"
+msgstr "Yorug‘ va qorong‘i mavzuni almashtirish"
+
+#: .\templates\partials\navbar.html:29
+msgid "Menu"
+msgstr "Menyu"

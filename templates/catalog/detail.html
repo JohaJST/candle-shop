@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static i18n money %}
+
+{% block title %}{{ product.name }} — KE Candles{% endblock %}
+{% block description %}{{ product.summary }}{% endblock %}
+{% block og_title %}{{ product.name }}{% endblock %}
+{% block og_description %}{{ product.summary }}{% endblock %}
+{% block og_image %}{% if product.cover %}{{ product.cover.image.url }}{% else %}{% static 'img/logo.webp' %}{% endif %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/detail.css' %}">{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <nav class="crumbs" aria-label="{% trans 'Breadcrumbs' %}">
+    <a href="{% url 'catalog:home' %}#catalog">{% trans "Catalogue" %}</a>
+    <a href="{% url 'catalog:home' %}?category={{ product.category.slug }}#catalog">{{ product.category.name }}</a>
+  </nav>
+
+  <article class="product" data-product>
+    <div class="gallery" data-gallery>
+      <div class="gallery__stage">
+        {% for image in product.images.all %}
+        <div class="gallery__slide" data-slide="{{ forloop.counter0 }}" data-option="{{ image.option_id|default_if_none:''|stringformat:'s' }}"{% if not forloop.first %} hidden{% endif %}>
+          {% include "partials/candle.html" with alt=product.name class="candle--full" eager=forloop.first %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="gallery__bar">
+        {% if product.images.all|length > 1 %}
+        <div class="gallery__thumbs">
+          {% for image in product.images.all %}
+          <button type="button" data-thumb="{{ forloop.counter0 }}" aria-label="{% blocktrans with n=forloop.counter %}Photo {{ n }}{% endblocktrans %}"{% if forloop.first %} aria-current="true"{% endif %}><img src="{{ image.image.url }}" width="{{ image.width }}" height="{{ image.height }}" alt=""></button>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <button class="button button--ghost light-button" type="button" data-light hidden data-on="{% trans 'Blow out' %}" data-off="{% trans 'Light the candle' %}" aria-pressed="false">
+          <svg class="icon"><use href="#i-flame"/></svg><span>{% trans "Light the candle" %}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="product__info">
+      <h1>{{ product.name }}</h1>
+      <p class="product__summary">{{ product.summary }}</p>
+
+      <form action="{% url 'cart:add' product.pk %}" method="post" data-add-form data-product-form data-base-price="{{ product.price|stringformat:'d' }}">
+        {% csrf_token %}
+        {% for entry in product.option_groups %}
+        <fieldset class="option">
+          <legend>{{ entry.group.name }}</legend>
+          <div class="choices">
+            {% for option in entry.options %}
+            <label class="choice choice--{{ entry.group.display }}">
+              <input type="radio" name="group_{{ entry.group.pk|stringformat:'d' }}" value="{{ option.value_id|stringformat:'d' }}" data-extra="{{ option.extra_price|stringformat:'d' }}"{% if option == entry.selected %} checked{% endif %}>
+              <span>
+                {% if option.value.color %}<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.500" fill="{{ option.value.color }}"/></svg>{% endif %}
+                <span class="choice__text">{{ option.value.name }}{% if option.value.note %}<small>{{ option.value.note }}</small>{% endif %}</span>
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        {% endfor %}
+
+        <div class="buy">
+          <p class="buy__price"><output data-price data-zero="{{ 0|price }}">{{ product.default_price|price }}</output></p>
+          {% if product.in_stock %}
+          <div class="stepper" data-stepper>
+            <button type="button" data-step="-1" aria-label="{% trans 'Decrease' %}"><svg class="icon"><use href="#i-minus"/></svg></button>
+            <input type="number" name="quantity" value="1" min="1" max="{{ max_quantity }}" inputmode="numeric" aria-label="{% trans 'Quantity' %}">
+            <button type="button" data-step="1" aria-label="{% trans 'Increase' %}"><svg class="icon"><use href="#i-plus"/></svg></button>
+          </div>
+          <button class="button button--large" type="submit">{% trans "Add to basket" %}</button>
+          {% else %}
+          <p class="tag tag--muted">{% trans "Sold out" %}</p>
+          {% endif %}
+        </div>
+      </form>
+
+      <div class="product__description">
+        {{ product.description|linebreaks }}
+        {% if product.volume_ml or product.burn_hours %}
+        <dl class="specs">
+          {% if product.volume_ml %}<div><dt>{% trans "Volume" %}</dt><dd>{% blocktrans with n=product.volume_ml %}{{ n }} ml{% endblocktrans %}</dd></div>{% endif %}
+          {% if product.burn_hours %}<div><dt>{% trans "Burning time" %}</dt><dd>{% blocktrans with n=product.burn_hours %}{{ n }} h{% endblocktrans %}</dd></div>{% endif %}
+        </dl>
+        {% endif %}
+      </div>
+
+      <details class="fold" open><summary>{% trans "Delivery" %}</summary><div>{{ site.delivery_text|linebreaks }}</div></details>
+      {% if site.care_text %}<details class="fold"><summary>{% trans "Candle care" %}</summary><div>{{ site.care_text|linebreaks }}</div></details>{% endif %}
+    </div>
+  </article>
+
+  {% if related %}
+  <section class="related">
+    <h2>{% trans "You may also like" %}</h2>
+    <div class="grid grid--related">{% for product in related %}{% include "catalog/_card.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

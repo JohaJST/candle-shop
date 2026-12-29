@@ -1,0 +1,59 @@
+{% load i18n %}
+<form class="catalog__form" action="{% url 'catalog:home' %}#catalog" method="get" data-catalog-form>
+  <div class="toolbar">
+    <label class="search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <span class="visually-hidden">{% trans "Search candles" %}</span>
+      <input type="search" name="q" value="{{ filters.query }}" maxlength="80" placeholder="{% trans 'Rose, cinnamon, gift…' %}" autocomplete="off">
+    </label>
+    <label class="select">
+      <span class="visually-hidden">{% trans "Sort by" %}</span>
+      <select name="sort">
+        {% for key, label in sort_labels %}<option value="{{ key }}"{% if key == filters.sort %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+    <button class="button button--ghost filters-open" type="button" data-filters-open aria-expanded="false" aria-controls="filters">
+      <svg class="icon"><use href="#i-filter"/></svg>{% trans "Filters" %}
+      <span class="badge" data-filters-count{% if not filters.panel_count %} hidden{% endif %}>{{ filters.panel_count }}</span>
+    </button>
+  </div>
+
+  <fieldset class="tabs">
+    <legend class="visually-hidden">{% trans "Category" %}</legend>
+    <label><input type="radio" name="category" value=""{% if not filters.category %} checked{% endif %}><span>{% trans "All candles" %}</span></label>
+    {% for category in categories %}
+    <label><input type="radio" name="category" value="{{ category.slug }}"{% if category.slug == filters.category %} checked{% endif %}><span>{{ category.name }}</span></label>
+    {% endfor %}
+  </fieldset>
+
+  <div class="filters" id="filters" data-filters>
+    <div class="filters__head">
+      <h3>{% trans "Filters" %}</h3>
+      <button class="icon-button" type="button" data-filters-close aria-label="{% trans 'Close' %}"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    {% for entry in filter_groups %}
+    <fieldset class="filters__group">
+      <legend>{{ entry.group.name }}</legend>
+      <div class="choices">
+        {% for value in entry.values %}
+        <label class="choice">
+          <input type="checkbox" name="option" value="{{ value.pk }}"{% if value.pk in filters.options %} checked{% endif %}>
+          <span>{% if value.color %}<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.500" fill="{{ value.color }}"/></svg>{% endif %}{{ value.name }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <fieldset class="filters__group">
+      <legend>{% trans "Price, sum" %}</legend>
+      <div class="price-range">
+        <label><span class="visually-hidden">{% trans "Price from" %}</span><input type="number" name="min" min="0" step="5000" inputmode="numeric" placeholder="{% trans 'from' %}" value="{{ filters.price_min|default_if_none:''|stringformat:'s' }}"></label>
+        <label><span class="visually-hidden">{% trans "Price to" %}</span><input type="number" name="max" min="0" step="5000" inputmode="numeric" placeholder="{% trans 'to' %}" value="{{ filters.price_max|default_if_none:''|stringformat:'s' }}"></label>
+      </div>
+    </fieldset>
+    <div class="filters__actions">
+      <a class="text-link" href="{% url 'catalog:home' %}#catalog" data-reset>{% trans "Reset" %}</a>
+      <button class="button" type="submit" data-filters-apply>{% trans "Show candles" %}</button>
+    </div>
+  </div>
+</form>

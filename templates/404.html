@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}404 — KE Candles{% endblock %}
+{% block content %}
+<div class="wrap"><div class="empty empty--page">
+  <h1 class="empty__title">{% trans "This page has burned out" %}</h1>
+  <p>{% trans "The address has changed, or the candle is no longer sold." %}</p>
+  <a class="button" href="{% url 'catalog:home' %}#catalog">{% trans "Go to the catalogue" %}</a>
+</div></div>
+{% endblock %}

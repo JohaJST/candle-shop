@@ -1,0 +1,22 @@
+{% load i18n money %}
+<article class="card" data-candle-card>
+  <a class="card__link" href="{{ product.get_absolute_url }}">
+    <div class="card__photo">
+      {% if product.cover %}{% include "partials/candle.html" with image=product.cover alt="" class="candle--cover" %}{% endif %}
+      {% if not product.in_stock %}<span class="tag tag--muted">{% trans "Sold out" %}</span>{% elif product.is_new %}<span class="tag">{% trans "New" %}</span>{% endif %}
+    </div>
+    <h3 class="card__name">{{ product.name }}</h3>
+    <p class="card__summary">{{ product.summary }}</p>
+  </a>
+  <div class="card__bottom">
+    <p class="card__price">{% if product.has_price_range %}{% blocktrans with price=product.min_price|price %}from {{ price }}{% endblocktrans %}{% else %}{{ product.min_price|price }}{% endif %}</p>
+    {% if product.in_stock %}
+    <form action="{% url 'cart:add' product.pk %}" method="post" data-add-form>
+      {% csrf_token %}
+      <button class="round-button" type="submit" aria-label="{% blocktrans with name=product.name %}Add “{{ name }}” to basket{% endblocktrans %}" title="{% trans 'Add to basket' %}">
+        <svg class="icon"><use href="#i-plus"/></svg>
+      </button>
+    </form>
+    {% endif %}
+  </div>
+</article>

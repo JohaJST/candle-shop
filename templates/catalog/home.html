@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static i18n money %}
+
+{% block styles %}<link rel="stylesheet" href="{% static 'css/home.css' %}">{% endblock %}
+
+{% block content %}
+<section class="hero wrap" data-hero>
+  <div class="hero__text">
+    <h1>{{ site.hero_title }}</h1>
+    <p class="hero__lead">{{ site.hero_text }}</p>
+    <a class="button button--large" href="#catalog">{% trans "Choose a candle" %}</a>
+  </div>
+  <div class="hero__scene">
+    <span class="hero__glow" aria-hidden="true"></span>
+    <svg class="branch branch--left" aria-hidden="true"><use href="#i-branch"/></svg>
+    <svg class="branch branch--right" aria-hidden="true"><use href="#i-branch"/></svg>
+    <button class="arch" type="button" data-hero-candle aria-pressed="true" aria-label="{% trans 'Blow out or light the candle' %}">
+      <span class="candle candle--cover" data-candle data-wick-x="47.2" data-wick-y="22.9">
+        <img src="{% static 'img/hero.webp' %}" width="599" height="673" alt="{% trans 'Pinecone candle next to a KE Candles gift box' %}" fetchpriority="high">
+      </span>
+      <svg class="hero__star" aria-hidden="true"><use href="#i-star"/></svg>
+    </button>
+    <p class="hero__hint" data-hint data-lit="{% trans 'Touch the candle to blow it out' %}" data-out="{% trans 'Touch it again to light it' %}">{% trans "Touch the candle to blow it out" %}</p>
+  </div>
+</section>
+
+<section class="catalog wrap" id="catalog">
+  <h2>{% trans "Catalogue" %}</h2>
+  <div class="catalog__layout">
+    {% include "catalog/_filters.html" %}
+    <div class="results" data-results>{% include "catalog/_results.html" %}</div>
+  </div>
+</section>
+
+{% if gift %}
+<section class="gift" id="gift">
+  <div class="gift__inner wrap">
+    <a class="gift__photo" href="{{ gift.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+      {% if gift.cover %}<img src="{{ gift.cover.image.url }}" width="{{ gift.cover.width }}" height="{{ gift.cover.height }}" alt="" loading="lazy">{% endif %}
+    </a>
+    <div class="gift__text">
+      <h2>{{ gift.name }}</h2>
+      <p>{{ gift.summary }}</p>
+      {% for entry in gift.option_groups %}{% if entry.group.code == "book" %}
+      <ul class="books">
+        {% for option in entry.options %}<li><span>{{ option.value.name }}</span><small>{{ option.value.note }}</small></li>{% endfor %}
+      </ul>
+      {% endif %}{% endfor %}
+      <div class="gift__buy">
+        <a class="button" href="{{ gift.get_absolute_url }}">{% trans "Build a box" %}</a>
+        <p class="gift__price">{{ gift.min_price|price }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="order wrap" id="order">
+  <h2>{% trans "How to order" %}</h2>
+  <ol class="steps">
+    <li><h3>{% trans "Choose a candle" %}</h3><p>{% trans "Pick the colour, the flower and the scent on the candle page." %}</p></li>
+    <li><h3>{% trans "Fill the basket" %}</h3><p>{% trans "Check the quantity and add a wish for the card." %}</p></li>
+    <li><h3>{% trans "Send it on Telegram" %}</h3><p>{% trans "The order text is ready. We will reply and agree on delivery." %}</p></li>
+  </ol>
+  <div class="delivery">
+    <h3>{% trans "Delivery" %}</h3>
+    <div>{{ site.delivery_text|linebreaks }}</div>
+  </div>
+</section>
+
+<section class="about wrap" id="about">
+  <img class="about__logo" src="{% static 'img/logo.webp' %}" width="512" height="512" alt="" loading="lazy">
+  <div class="about__text">
+    <h2>{{ site.about_title }}</h2>
+    {{ site.about_text|linebreaks }}
+    <p class="script about__sign">{% trans "With love, KE Candles" %}</p>
+    <a class="button button--ghost" href="{{ site.telegram_channel }}" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-telegram"/></svg>{% trans "Follow us on Telegram" %}</a>
+  </div>
+</section>
+{% endblock %}

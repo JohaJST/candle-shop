@@ -1,0 +1,649 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 00:09+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\apps\cart\order.py:13
+msgid "Hello! I would like to order:"
+msgstr ""
+
+#: .\apps\cart\order.py:17
+#, python-format
+msgid "Total: %(total)s"
+msgstr ""
+
+#: .\apps\cart\views.py:46
+msgid "The basket is full. Remove something first."
+msgstr ""
+
+#: .\apps\cart\views.py:50
+msgid "Added to basket"
+msgstr ""
+
+#: .\apps\catalog\admin.py:24
+msgid "Preview"
+msgstr ""
+
+#: .\apps\catalog\admin.py:44
+msgid "Name, description, category or option in any language"
+msgstr ""
+
+#: .\apps\catalog\admin.py:55
+msgid "Dates"
+msgstr ""
+
+#: .\apps\catalog\admin.py:65 .\apps\catalog\models.py:172
+#: .\apps\catalog\models.py:199
+msgid "Photo"
+msgstr ""
+
+#: .\apps\catalog\admin.py:69
+msgid "Price"
+msgstr ""
+
+#: .\apps\catalog\admin.py:81
+#, python-format
+msgid "%(count)d product updated."
+msgid_plural "%(count)d products updated."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\apps\catalog\admin.py:84
+msgid "Show on site"
+msgstr ""
+
+#: .\apps\catalog\admin.py:88
+msgid "Hide from site"
+msgstr ""
+
+#: .\apps\catalog\admin.py:105 .\apps\catalog\models.py:102
+msgid "Products"
+msgstr ""
+
+#: .\apps\catalog\admin.py:128 .\apps\catalog\models.py:58
+msgid "Colour"
+msgstr ""
+
+#: .\apps\catalog\apps.py:7 .\templates\catalog\detail.html:14
+#: .\templates\catalog\home.html:28 .\templates\partials\footer.html:6
+#: .\templates\partials\navbar.html:9
+msgid "Catalogue"
+msgstr ""
+
+#: .\apps\catalog\images.py:22
+msgid "The image must be smaller than 5 MB."
+msgstr ""
+
+#: .\apps\catalog\images.py:32
+msgid "Upload a JPG, PNG or WebP photo."
+msgstr ""
+
+#: .\apps\catalog\models.py:17 .\apps\catalog\models.py:38
+#: .\apps\catalog\models.py:55 .\apps\catalog\models.py:84
+msgid "Name"
+msgstr ""
+
+#: .\apps\catalog\models.py:18
+msgid "Slug"
+msgstr ""
+
+#: .\apps\catalog\models.py:19 .\apps\catalog\models.py:42
+#: .\apps\catalog\models.py:60 .\apps\catalog\models.py:93
+#: .\apps\catalog\models.py:196
+msgid "Order"
+msgstr ""
+
+#: .\apps\catalog\models.py:20 .\apps\catalog\models.py:92
+msgid "Shown on site"
+msgstr ""
+
+#: .\apps\catalog\models.py:23 .\apps\catalog\models.py:83
+#: .\templates\catalog\_filters.html:22
+msgid "Category"
+msgstr ""
+
+#: .\apps\catalog\models.py:24
+msgid "Categories"
+msgstr ""
+
+#: .\apps\catalog\models.py:35
+msgid "Buttons"
+msgstr ""
+
+#: .\apps\catalog\models.py:36
+msgid "Colour circles"
+msgstr ""
+
+#: .\apps\catalog\models.py:39
+msgid "Code"
+msgstr ""
+
+#: .\apps\catalog\models.py:40
+msgid "Display"
+msgstr ""
+
+#: .\apps\catalog\models.py:41
+msgid "Use as catalogue filter"
+msgstr ""
+
+#: .\apps\catalog\models.py:45 .\apps\catalog\models.py:54
+msgid "Option type"
+msgstr ""
+
+#: .\apps\catalog\models.py:46
+msgid "Option types"
+msgstr ""
+
+#: .\apps\catalog\models.py:56
+msgid "Note"
+msgstr ""
+
+#: .\apps\catalog\models.py:63 .\apps\catalog\models.py:155
+msgid "Option"
+msgstr ""
+
+#: .\apps\catalog\models.py:64
+msgid "Options"
+msgstr ""
+
+#: .\apps\catalog\models.py:85
+msgid "Short description"
+msgstr ""
+
+#: .\apps\catalog\models.py:86
+msgid "Description"
+msgstr ""
+
+#: .\apps\catalog\models.py:87 .\templates\catalog\_filters.html:48
+msgid "Price, sum"
+msgstr ""
+
+#: .\apps\catalog\models.py:88
+msgid "Volume, ml"
+msgstr ""
+
+#: .\apps\catalog\models.py:89
+msgid "Burning time, hours"
+msgstr ""
+
+#: .\apps\catalog\models.py:90 .\templates\catalog\_card.html:6
+msgid "New"
+msgstr ""
+
+#: .\apps\catalog\models.py:91
+msgid "Available to order"
+msgstr ""
+
+#: .\apps\catalog\models.py:94
+msgid "Created"
+msgstr ""
+
+#: .\apps\catalog\models.py:95
+msgid "Updated"
+msgstr ""
+
+#: .\apps\catalog\models.py:101 .\apps\catalog\models.py:154
+#: .\apps\catalog\models.py:170
+msgid "Product"
+msgstr ""
+
+#: .\apps\catalog\models.py:156
+msgid "Extra price, sum"
+msgstr ""
+
+#: .\apps\catalog\models.py:157
+msgid "Selected by default"
+msgstr ""
+
+#: .\apps\catalog\models.py:160
+msgid "Product option"
+msgstr ""
+
+#: .\apps\catalog\models.py:161
+msgid "Product options"
+msgstr ""
+
+#: .\apps\catalog\models.py:189
+msgid "Show for option"
+msgstr ""
+
+#: .\apps\catalog\models.py:190
+msgid "The photo opens when the customer picks this option"
+msgstr ""
+
+#: .\apps\catalog\models.py:193
+#, python-format
+msgid "Wick, % from left"
+msgstr ""
+
+#: .\apps\catalog\models.py:193
+msgid "Where the flame burns on the photo"
+msgstr ""
+
+#: .\apps\catalog\models.py:195
+#, python-format
+msgid "Wick, % from top"
+msgstr ""
+
+#: .\apps\catalog\models.py:200
+msgid "Photos"
+msgstr ""
+
+#: .\apps\catalog\models.py:212
+msgid "Fill in both wick coordinates or leave both empty."
+msgstr ""
+
+#: .\apps\catalog\views.py:12
+msgid "Our choice"
+msgstr ""
+
+#: .\apps\catalog\views.py:13
+msgid "Newest"
+msgstr ""
+
+#: .\apps\catalog\views.py:14
+msgid "Price: low to high"
+msgstr ""
+
+#: .\apps\catalog\views.py:15
+msgid "Price: high to low"
+msgstr ""
+
+#: .\apps\core\admin.py:11
+msgid "Shop management"
+msgstr ""
+
+#: .\apps\core\apps.py:7
+msgid "Site"
+msgstr ""
+
+#: .\apps\core\models.py:9
+msgid "Greeting title"
+msgstr ""
+
+#: .\apps\core\models.py:10
+msgid "Greeting text"
+msgstr ""
+
+#: .\apps\core\models.py:11
+msgid "About title"
+msgstr ""
+
+#: .\apps\core\models.py:12
+msgid "About text"
+msgstr ""
+
+#: .\apps\core\models.py:13
+msgid "Delivery terms"
+msgstr ""
+
+#: .\apps\core\models.py:14 .\templates\catalog\detail.html:90
+msgid "Candle care"
+msgstr ""
+
+#: .\apps\core\models.py:15
+msgid "City"
+msgstr ""
+
+#: .\apps\core\models.py:16 .\templates\partials\footer.html:13
+msgid "Telegram channel"
+msgstr ""
+
+#: .\apps\core\models.py:18
+msgid "Telegram username for orders"
+msgstr ""
+
+#: .\apps\core\models.py:21
+msgid "Without @"
+msgstr ""
+
+#: .\apps\core\models.py:23 .\templates\partials\navbar.html:17
+msgid "Falling snow"
+msgstr ""
+
+#: .\apps\core\models.py:26 .\apps\core\models.py:27
+msgid "Site settings"
+msgstr ""
+
+#: .\apps\core\templatetags\money.py:9
+#, python-format
+msgid "%(amount)s sum"
+msgstr ""
+
+#: .\config\settings\base.py:89
+msgid "Uzbek"
+msgstr ""
+
+#: .\config\settings\base.py:89
+msgid "Russian"
+msgstr ""
+
+#: .\config\settings\base.py:89
+msgid "English"
+msgstr ""
+
+#: .\templates\404.html:6
+msgid "This page has burned out"
+msgstr ""
+
+#: .\templates\404.html:7
+msgid "The address has changed, or the candle is no longer sold."
+msgstr ""
+
+#: .\templates\404.html:8 .\templates\cart\_contents.html:43
+msgid "Go to the catalogue"
+msgstr ""
+
+#: .\templates\base.html:6
+msgid "handmade scented candles"
+msgstr ""
+
+#: .\templates\base.html:26
+msgid "Skip to content"
+msgstr ""
+
+#: .\templates\base.html:32
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: .\templates\base.html:34
+msgid "Open basket"
+msgstr ""
+
+#: .\templates\cart\_contents.html:16 .\templates\catalog\detail.html:68
+msgid "Decrease"
+msgstr ""
+
+#: .\templates\cart\_contents.html:17 .\templates\catalog\detail.html:69
+msgid "Quantity"
+msgstr ""
+
+#: .\templates\cart\_contents.html:18 .\templates\catalog\detail.html:70
+msgid "Increase"
+msgstr ""
+
+#: .\templates\cart\_contents.html:20
+#, python-format
+msgid "Remove “%(name)s”"
+msgstr ""
+
+#: .\templates\cart\_contents.html:28
+msgid "Total"
+msgstr ""
+
+#: .\templates\cart\_contents.html:29
+msgid "Delivery is agreed separately in Telegram."
+msgstr ""
+
+#: .\templates\cart\_contents.html:31
+msgid "Wish for the card"
+msgstr ""
+
+#: .\templates\cart\_contents.html:32
+msgid "Card"
+msgstr ""
+
+#: .\templates\cart\_contents.html:32
+msgid "For example: Happy New Year, Mum!"
+msgstr ""
+
+#: .\templates\cart\_contents.html:34
+msgid "Order on Telegram"
+msgstr ""
+
+#: .\templates\cart\_contents.html:35
+msgid "Order text copied"
+msgstr ""
+
+#: .\templates\cart\_contents.html:35
+msgid "Copy the order text"
+msgstr ""
+
+#: .\templates\cart\_contents.html:36
+msgid "What will be sent"
+msgstr ""
+
+#: .\templates\cart\_contents.html:41
+msgid "Your basket is empty"
+msgstr ""
+
+#: .\templates\cart\_contents.html:42
+msgid "Choose a candle, and it will wait for you here."
+msgstr ""
+
+#: .\templates\cart\cart.html:4 .\templates\cart\cart.html:9
+#: .\templates\partials\navbar.html:25
+msgid "Basket"
+msgstr ""
+
+#: .\templates\catalog\_card.html:6 .\templates\catalog\detail.html:74
+msgid "Sold out"
+msgstr ""
+
+#: .\templates\catalog\_card.html:12
+#, python-format
+msgid "from %(price)s"
+msgstr ""
+
+#: .\templates\catalog\_card.html:16
+#, python-format
+msgid "Add “%(name)s” to basket"
+msgstr ""
+
+#: .\templates\catalog\_card.html:16 .\templates\catalog\detail.html:72
+msgid "Add to basket"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:6
+msgid "Search candles"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:7
+msgid "Rose, cinnamon, gift…"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:10
+msgid "Sort by"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:16 .\templates\catalog\_filters.html:31
+msgid "Filters"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:23
+msgid "All candles"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:32
+msgid "Close"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:50
+msgid "Price from"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:50
+msgid "from"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:51
+msgid "Price to"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:51
+msgid "to"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:55
+msgid "Reset"
+msgstr ""
+
+#: .\templates\catalog\_filters.html:56
+msgid "Show candles"
+msgstr ""
+
+#: .\templates\catalog\_results.html:2
+#, python-format
+msgid "%(n)s candle"
+msgid_plural "%(n)s candles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\templates\catalog\_results.html:9
+msgid "No candles match these filters"
+msgstr ""
+
+#: .\templates\catalog\_results.html:10
+msgid "Try another word or remove some of the filters."
+msgstr ""
+
+#: .\templates\catalog\_results.html:11
+msgid "Show all candles"
+msgstr ""
+
+#: .\templates\catalog\_results.html:15
+msgid "Pages"
+msgstr ""
+
+#: .\templates\catalog\detail.html:13
+msgid "Breadcrumbs"
+msgstr ""
+
+#: .\templates\catalog\detail.html:31
+#, python-format
+msgid "Photo %(n)s"
+msgstr ""
+
+#: .\templates\catalog\detail.html:35
+msgid "Blow out"
+msgstr ""
+
+#: .\templates\catalog\detail.html:35 .\templates\catalog\detail.html:36
+msgid "Light the candle"
+msgstr ""
+
+#: .\templates\catalog\detail.html:83
+msgid "Volume"
+msgstr ""
+
+#: .\templates\catalog\detail.html:83
+#, python-format
+msgid "%(n)s ml"
+msgstr ""
+
+#: .\templates\catalog\detail.html:84
+msgid "Burning time"
+msgstr ""
+
+#: .\templates\catalog\detail.html:84
+#, python-format
+msgid "%(n)s h"
+msgstr ""
+
+#: .\templates\catalog\detail.html:89 .\templates\catalog\home.html:66
+msgid "Delivery"
+msgstr ""
+
+#: .\templates\catalog\detail.html:96
+msgid "You may also like"
+msgstr ""
+
+#: .\templates\catalog\home.html:11 .\templates\catalog\home.html:61
+msgid "Choose a candle"
+msgstr ""
+
+#: .\templates\catalog\home.html:17
+msgid "Blow out or light the candle"
+msgstr ""
+
+#: .\templates\catalog\home.html:19
+msgid "Pinecone candle next to a KE Candles gift box"
+msgstr ""
+
+#: .\templates\catalog\home.html:23
+msgid "Touch the candle to blow it out"
+msgstr ""
+
+#: .\templates\catalog\home.html:23
+msgid "Touch it again to light it"
+msgstr ""
+
+#: .\templates\catalog\home.html:50
+msgid "Build a box"
+msgstr ""
+
+#: .\templates\catalog\home.html:59 .\templates\partials\footer.html:8
+#: .\templates\partials\navbar.html:11
+msgid "How to order"
+msgstr ""
+
+#: .\templates\catalog\home.html:61
+msgid "Pick the colour, the flower and the scent on the candle page."
+msgstr ""
+
+#: .\templates\catalog\home.html:62
+msgid "Fill the basket"
+msgstr ""
+
+#: .\templates\catalog\home.html:62
+msgid "Check the quantity and add a wish for the card."
+msgstr ""
+
+#: .\templates\catalog\home.html:63
+msgid "Send it on Telegram"
+msgstr ""
+
+#: .\templates\catalog\home.html:63
+msgid "The order text is ready. We will reply and agree on delivery."
+msgstr ""
+
+#: .\templates\catalog\home.html:76
+msgid "With love, KE Candles"
+msgstr ""
+
+#: .\templates\catalog\home.html:77
+msgid "Follow us on Telegram"
+msgstr ""
+
+#: .\templates\partials\footer.html:5
+msgid "Footer menu"
+msgstr ""
+
+#: .\templates\partials\footer.html:7 .\templates\partials\navbar.html:10
+msgid "Gift boxes"
+msgstr ""
+
+#: .\templates\partials\footer.html:9 .\templates\partials\navbar.html:12
+msgid "About us"
+msgstr ""
+
+#: .\templates\partials\languages.html:2
+msgid "Language"
+msgstr ""
+
+#: .\templates\partials\navbar.html:8
+msgid "Main menu"
+msgstr ""
+
+#: .\templates\partials\navbar.html:21
+msgid "Switch light and dark theme"
+msgstr ""
+
+#: .\templates\partials\navbar.html:29
+msgid "Menu"
+msgstr ""

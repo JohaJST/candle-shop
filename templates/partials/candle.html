@@ -1,0 +1,4 @@
+{% load l10n %}{# Фото, на котором может гореть пламя. Параметры: image, alt, class, eager #}
+<span class="candle {{ class }}" data-candle{% if image.has_wick %} data-wick-x="{{ image.wick_x|unlocalize }}" data-wick-y="{{ image.wick_y|unlocalize }}"{% endif %}>
+  <img src="{{ image.image.url }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ alt }}"{% if not eager %} loading="lazy"{% endif %} decoding="async">
+</span>

@@ -1,0 +1,45 @@
+{% load i18n money %}
+{% if cart.lines %}
+<div class="cart__layout">
+  <ul class="lines">
+    {% for line in cart.lines %}
+    <li class="line">
+      <a class="line__photo" href="{{ line.product.get_absolute_url }}" tabindex="-1" aria-hidden="true">{% if line.image %}<img src="{{ line.image.image.url }}" width="{{ line.image.width }}" height="{{ line.image.height }}" alt="">{% endif %}</a>
+      <div class="line__info">
+        <h2><a href="{{ line.product.get_absolute_url }}">{{ line.product.name }}</a></h2>
+        <ul class="line__options">{% for option in line.options %}<li>{{ option.value.group.name }}: {{ option.value.name }}</li>{% endfor %}</ul>
+      </div>
+      <form class="line__controls" action="{% url 'cart:update' %}" method="post" data-cart-form>
+        {% csrf_token %}
+        <input type="hidden" name="key" value="{{ line.key }}">
+        <div class="stepper">
+          <button type="submit" name="quantity" value="{{ line.quantity|add:'-1' }}" data-action="less" aria-label="{% trans 'Decrease' %}"><svg class="icon"><use href="#i-minus"/></svg></button>
+          <span class="stepper__value" aria-label="{% trans 'Quantity' %}">{{ line.quantity }}</span>
+          <button type="submit" name="quantity" value="{{ line.quantity|add:'1' }}" data-action="more" aria-label="{% trans 'Increase' %}"><svg class="icon"><use href="#i-plus"/></svg></button>
+        </div>
+        <button class="icon-button" type="submit" name="quantity" value="0" data-action="remove" aria-label="{% blocktrans with name=line.product.name %}Remove “{{ name }}”{% endblocktrans %}"><svg class="icon"><use href="#i-trash"/></svg></button>
+      </form>
+      <p class="line__price">{{ line.total|price }}{% if line.quantity > 1 %}<small>{{ line.quantity }} × {{ line.unit_price|price }}</small>{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <aside class="summary">
+    <p class="summary__total"><span>{% trans "Total" %}</span><strong>{{ cart.total|price }}</strong></p>
+    <p class="summary__note">{% trans "Delivery is agreed separately in Telegram." %}</p>
+    <label class="field">
+      <span>{% trans "Wish for the card" %}</span>
+      <textarea rows="3" maxlength="300" data-note data-label="{% trans 'Card' %}" placeholder="{% trans 'For example: Happy New Year, Mum!' %}"></textarea>
+    </label>
+    <a class="button button--large" href="{{ order_url }}" target="_blank" rel="noopener noreferrer" data-order data-base="https://t.me/{{ site.order_username }}"><svg class="icon"><use href="#i-telegram"/></svg>{% trans "Order on Telegram" %}</a>
+    <button class="button button--ghost" type="button" data-copy data-done="{% trans 'Order text copied' %}"><svg class="icon"><use href="#i-copy"/></svg>{% trans "Copy the order text" %}</button>
+    <details class="fold"><summary>{% trans "What will be sent" %}</summary><pre data-order-text>{{ order_text }}</pre></details>
+  </aside>
+</div>
+{% else %}
+<div class="empty">
+  <p class="empty__title">{% trans "Your basket is empty" %}</p>
+  <p>{% trans "Choose a candle, and it will wait for you here." %}</p>
+  <a class="button" href="{% url 'catalog:home' %}#catalog">{% trans "Go to the catalogue" %}</a>
+</div>
+{% endif %}

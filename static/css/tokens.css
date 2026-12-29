@@ -1,0 +1,36 @@
+/* Цвета, шрифты и размеры. Светлая тема — зимний день, тёмная — вечер при свече. */
+@font-face { font-family: "Prata"; src: url("../fonts/prata.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Golos"; src: url("../fonts/golos.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Marck"; src: url("../fonts/marck.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#e4dcdf, #15100f);
+  --bg-deep: light-dark(#d5c9cd, #0e0a09);
+  --surface: light-dark(#f7f3f3, #211817);
+  --surface-2: light-dark(#ede6e8, #2c2120);
+  --ink: light-dark(#2a171b, #f3e8dc);
+  --muted: light-dark(#66505a, #b9a79b);
+  --accent: light-dark(#6e2438, #e0b888);
+  --accent-hover: light-dark(#8a3149, #efcda3);
+  --on-accent: light-dark(#fdf5f0, #22160f);
+  --gold: light-dark(#7d5727, #cda16b);
+  --line: light-dark(rgb(42 23 27 / .17), rgb(243 232 220 / .15));
+  --field: light-dark(rgb(42 23 27 / .5), rgb(243 232 220 / .42));
+  --glow: light-dark(rgb(255 190 110 / .55), rgb(255 160 70 / .34));
+  --shadow: light-dark(rgb(74 34 46 / .2), rgb(0 0 0 / .5));
+  --flake: light-dark(#ffffff, #ffeedd);
+
+  --display: "Prata", "Times New Roman", serif;
+  --text: "Golos", system-ui, sans-serif;
+  --hand: "Marck", cursive;
+
+  --gap: clamp(1rem, 2.4vw, 1.75rem);
+  --section: clamp(4.5rem, 10vw, 8.5rem);
+  --edge: clamp(1rem, 4.5vw, 4rem);
+  --radius: .75rem;
+  --ease: cubic-bezier(.2, .75, .2, 1);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

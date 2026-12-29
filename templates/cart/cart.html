@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Basket" %} — KE Candles{% endblock %}
+{% block styles %}<meta name="robots" content="noindex"><link rel="stylesheet" href="{% static 'css/cart.css' %}">{% endblock %}
+
+{% block content %}
+<div class="wrap cart">
+  <h1>{% trans "Basket" %}</h1>
+  <div data-cart>{% include "cart/_contents.html" %}</div>
+</div>
+{% endblock %}

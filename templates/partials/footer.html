@@ -1,0 +1,17 @@
+{% load static i18n %}{% url 'catalog:home' as home_url %}
+<footer class="footer">
+  <div class="footer__inner wrap">
+    <img class="footer__logo" src="{% static 'img/logo.webp' %}" width="132" height="132" alt="KE Candles" loading="lazy">
+    <nav class="footer__links" aria-label="{% trans 'Footer menu' %}">
+      <a href="{{ home_url }}#catalog">{% trans "Catalogue" %}</a>
+      <a href="{{ home_url }}#gift">{% trans "Gift boxes" %}</a>
+      <a href="{{ home_url }}#order">{% trans "How to order" %}</a>
+      <a href="{{ home_url }}#about">{% trans "About us" %}</a>
+    </nav>
+    <div class="footer__contacts">
+      <p>{{ site.city }}</p>
+      <a href="{{ site.telegram_channel }}" target="_blank" rel="noopener noreferrer">{% trans "Telegram channel" %}</a>
+      <a href="https://t.me/{{ site.order_username }}" target="_blank" rel="noopener noreferrer">@{{ site.order_username }}</a>
+    </div>
+  </div>
+</footer>

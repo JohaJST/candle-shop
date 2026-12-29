@@ -1,0 +1,37 @@
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}"{% if theme %} data-theme="{{ theme }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}KE Candles — {% trans "handmade scented candles" %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.hero_text }}{% endblock %}">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:site_name" content="KE Candles">
+  <meta property="og:title" content="{% block og_title %}KE Candles{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site.hero_text }}{% endblock %}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% block og_image %}{% static 'img/logo.webp' %}{% endblock %}">
+  {% for code, url in alternates %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+  {% endfor %}<link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="preload" href="{% static 'fonts/prata.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/golos.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  {% block styles %}{% endblock %}
+  <script type="module" src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">{% trans "Skip to content" %}</a>
+  {% include "partials/icons.html" %}
+  {% if site.show_snow %}<canvas class="snow" data-snow{% if snow_off %} data-off{% endif %} aria-hidden="true"></canvas>{% endif %}
+  {% include "partials/navbar.html" %}
+  <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+  {% include "partials/footer.html" %}
+  <div class="toast" data-toast role="status" aria-live="polite" data-error="{% trans 'Something went wrong. Please try again.' %}">
+    <span data-toast-text></span>
+    <a href="{% url 'cart:show' %}" data-toast-link hidden>{% trans "Open basket" %}</a>
+  </div>
+</body>
+</html>
