@@ -5,21 +5,18 @@ from django.utils.translation import gettext_lazy as _
 from modeltranslation.admin import TranslationAdmin
 
 from .models import SiteSettings
-
-admin.site.site_header = "KE Candles"
-admin.site.site_title = "KE Candles"
-admin.site.index_title = _("Shop management")
+from .site import PlainTitles
 
 
 def language_fieldsets(*fields):
-    """Отдельный блок полей на каждый язык. Русский — основной — раскрыт."""
+    """Отдельный блок полей на каждый язык. static/js/admin.js превращает их во вкладки."""
     order = sorted(settings.LANGUAGES, key=lambda item: item[0] != settings.MODELTRANSLATION_DEFAULT_LANGUAGE)
     return tuple(
         (
             label,
             {
                 "fields": tuple(f"{field}_{code}" for field in fields),
-                "classes": () if code == settings.MODELTRANSLATION_DEFAULT_LANGUAGE else ("collapse",),
+                "classes": ("ke-lang",),
             },
         )
         for code, label in order
@@ -27,7 +24,7 @@ def language_fieldsets(*fields):
 
 
 @admin.register(SiteSettings)
-class SiteSettingsAdmin(TranslationAdmin):
+class SiteSettingsAdmin(PlainTitles, TranslationAdmin):
     fieldsets = (
         (None, {"fields": ("telegram_channel", "order_username", "show_snow")}),
         *language_fieldsets(
@@ -43,7 +40,7 @@ class SiteSettingsAdmin(TranslationAdmin):
 
 
 @admin.register(LogEntry)
-class LogEntryAdmin(admin.ModelAdmin):
+class LogEntryAdmin(PlainTitles, admin.ModelAdmin):
     """Журнал: кто, когда и что изменил. Только чтение."""
 
     list_display = ("action_time", "user", "action_flag", "content_type", "object_repr", "get_change_message")

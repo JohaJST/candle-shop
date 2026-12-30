@@ -41,19 +41,50 @@ class AdminTests(ShopTestCase):
     def test_photo_upload_through_form(self):
         buffer = BytesIO()
         Image.new("RGB", (40, 50), "red").save(buffer, "JPEG")
-        page = self.client.get(f"/admin/catalog/product/{self.pinecone.pk}/change/")
-        data = {}
-        forms = [page.context["adminform"].form, *(f for s in page.context["inline_admin_formsets"] for f in (s.formset.management_form, *s.formset.forms))]
-        for form in forms:
-            for field in form:
-                value = field.value()
-                if value is not None and value is not False and field.name != "image":
-                    data[field.html_name] = value
-        data |= {"images-TOTAL_FORMS": 2, "images-1-product": self.pinecone.pk, "images-1-order": 1}
-        data["images-1-image"] = SimpleUploadedFile("new.jpg", buffer.getvalue())
+        data = self.product_form_data(self.pinecone)
+        data |= {"images-TOTAL_FORMS": 4, "images-3-product": self.pinecone.pk, "images-3-order": 3}
+        data["images-3-image"] = SimpleUploadedFile("new.jpg", buffer.getvalue())
         response = self.client.post(f"/admin/catalog/product/{self.pinecone.pk}/change/", data)
         self.assertEqual(response.status_code, 302, getattr(response, "context", None) and response.context["errors"])
-        self.assertEqual(self.pinecone.images.count(), 2)
+        self.assertEqual(self.pinecone.images.count(), 4)
+
+    def product_form_data(self, product):
+        page = self.client.get(f"/admin/catalog/product/{product.pk}/change/")
+        data = {}
+        forms = [page.context["adminform"].form]
+        for inline in page.context["inline_admin_formsets"]:
+            forms += [inline.formset.management_form, *inline.formset.forms]
+        for field in (field for form in forms for field in form):
+            value = field.value()
+            if value is not None and value is not False and field.name != "image":
+                data[field.html_name] = value
+        return data
+
+    def test_ticks_change_options_and_keep_surcharges(self):
+        option = self.mini.options.get(value__name_ru="Жёлтый")
+        dropped, added = self.value(self.mini, "Лаванда"), OptionValue.objects.get(name_ru="Алый")
+        data = self.product_form_data(self.mini)
+        data["option_set"] = [pk for pk in data["option_set"] if pk != dropped.pk] + [added.pk]
+        response = self.client.post(f"/admin/catalog/product/{self.mini.pk}/change/", data)
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(self.mini.options.filter(value=dropped).exists())
+        self.assertTrue(self.mini.options.filter(value=added).exists())
+        self.assertEqual(self.mini.options.get(pk=option.pk).extra_price, 10_000)
+
+    def test_new_product_with_ticks(self):
+        scent = OptionValue.objects.get(name_ru="Лаванда")
+        data = {"category": self.mini.category_id, "price": 50_000, "is_active": "on", "in_stock": "on", "order": 0}
+        data |= {f"{name}_ru": "Проба" for name in ("name", "summary", "description")}
+        data |= {"option_set": [scent.pk], "images-TOTAL_FORMS": 0, "images-INITIAL_FORMS": 0}
+        response = self.client.post("/admin/catalog/product/add/", data)
+        self.assertEqual(response.status_code, 302, getattr(response, "context", None) and response.context["errors"])
+        self.assertEqual(Product.objects.get(name_ru="Проба").options.get().value, scent)
+
+    def test_dashboard_counts_products_without_photo(self):
+        self.mini.images.all().delete()
+        self.assertContains(self.client.get("/admin/"), "?photo=no")
+        page = self.client.get("/admin/catalog/product/?photo=no")
+        self.assertEqual([product.pk for product in page.context["cl"].result_list], [self.mini.pk])
 
     def test_log_is_read_only(self):
         self.assertEqual(self.client.get("/admin/admin/logentry/add/").status_code, 403)

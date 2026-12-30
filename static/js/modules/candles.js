@@ -7,9 +7,11 @@ export function initHero() {
   if (!hero) return;
   const button = $("[data-hero-candle]", hero);
   const hint = $("[data-hint]", hero);
+  const glow = $(".hero__glow", hero);
   const flame = new Flame($("[data-candle]", hero), {
     size: 0.2,
-    onFlicker: (value) => hero.style.setProperty("--flicker", value.toFixed(3)),
+    // Меняем прозрачность одного слоя: браузеру не нужно пересчитывать стили страницы.
+    onFlicker: (value, lit) => (glow.style.opacity = lit ? (0.72 + value * 0.28).toFixed(2) : ""),
   });
 
   const sync = () => {

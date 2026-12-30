@@ -48,7 +48,12 @@ class Command(BaseCommand):
             )
             for position, (key, (label, note, color)) in enumerate(items.items()):
                 values[code, key] = OptionValue.objects.create(
-                    group=group, color=color, order=position, **translate("name", label), **translate("note", note)
+                    group=group,
+                    color=color,
+                    scene=key if code == "aroma" else "",
+                    order=position,
+                    **translate("name", label),
+                    **translate("note", note),
                 )
         return values
 
@@ -72,7 +77,7 @@ class Command(BaseCommand):
                 ProductImage.objects.create(
                     product=product,
                     image=File(source, name=f"{name}.webp"),
-                    option=values["decor", option] if option else None,
+                    option=values[tuple(option.split(":"))] if option else None,
                     wick_x=x,
                     wick_y=y,
                     order=position,

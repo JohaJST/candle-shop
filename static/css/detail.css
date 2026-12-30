@@ -4,11 +4,28 @@
 .crumbs a + a::before { content: "→"; margin-right: 1.25rem; }
 .product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .gallery { position: sticky; top: 6rem; }
-.gallery__stage { border-radius: var(--radius); overflow: hidden; background: var(--surface-2); box-shadow: 0 2rem 4rem -2rem var(--shadow); view-transition-name: product-photo; }
+.gallery__stage { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface-2); box-shadow: 0 2rem 4rem -2rem var(--shadow); view-transition-name: product-photo; }
 .gallery__slide .candle { display: grid; place-items: center; }
 .gallery__slide img { width: 100%; max-height: 74dvh; object-fit: cover; }
+.gallery__slide.is-leaving { position: absolute; inset: 0; z-index: 1; animation: fade-out .5s ease both; }
+.gallery__slide.is-leaving img { height: 100%; }
+@keyframes fade-out { to { opacity: 0; } }
+
+/* Аромат: рисунок и подпись поверх фото */
+.scent { --tint: transparent; position: absolute; inset: 0; z-index: 3; display: flex; align-items: flex-end; gap: .5rem; padding: 1rem 1.25rem; color: #fff3df; pointer-events: none; }
+.scent[hidden] { display: none; }
+.scent::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 0 100%, rgb(24 10 8 / .72), transparent 48%), radial-gradient(circle at 100% 0, var(--tint), transparent 62%); animation: scent-in .9s ease both; }
+.scent svg { position: relative; width: clamp(4.5rem, 24%, 7.5rem); aspect-ratio: 1; fill: none; stroke: #f0cf9a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; animation: scent-grow 1s var(--ease) both; }
+.scent span { position: relative; padding-bottom: .6rem; font: 400 clamp(1.4rem, 2.4vw, 2rem)/1 var(--hand); text-shadow: 0 1px 12px rgb(20 8 4 / .7); animation: scent-in 1s .15s ease both; }
+.scent[data-scent="vanilla"] { --tint: rgb(255 226 158 / .24); }
+.scent[data-scent="lavender"] { --tint: rgb(150 120 220 / .26); }
+.scent[data-scent="cinnamon"] { --tint: rgb(255 140 50 / .22); }
+.scent[data-scent="rose"] { --tint: rgb(240 110 140 / .22); }
+.scent[data-scent="cotton"] { --tint: rgb(190 225 255 / .26); }
+@keyframes scent-in { from { opacity: 0; } }
+@keyframes scent-grow { from { opacity: 0; transform: translateY(1.5rem) rotate(-8deg) scale(.85); } }
 .gallery__bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
-.gallery__thumbs { display: flex; gap: .6rem; }
+.gallery__thumbs { display: flex; flex-wrap: wrap; gap: .6rem; }
 .gallery__thumbs button { width: 4rem; height: 5rem; padding: 0; border: 0; border-radius: 2rem 2rem .4rem .4rem; overflow: hidden; background: none; opacity: .65; transition: .2s; }
 .gallery__thumbs button[aria-current], .gallery__thumbs button:hover { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
 .gallery__thumbs img { width: 100%; height: 100%; object-fit: cover; }

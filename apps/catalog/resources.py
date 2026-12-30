@@ -22,7 +22,7 @@ class OptionValueResource(resources.ModelResource):
 
     class Meta:
         model = OptionValue
-        fields = ["id", "group", *translated("name", "note"), "color", "order"]
+        fields = ["id", "group", *translated("name", "note"), "color", "scene", "order"]
         skip_unchanged = True
         clean_model_instances = True
 

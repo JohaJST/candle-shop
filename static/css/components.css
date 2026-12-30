@@ -20,7 +20,8 @@
 .candle::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .9s; pointer-events: none; background: radial-gradient(circle at var(--wx, 50%) var(--wy, 30%), rgb(255 176 84 / .34), rgb(120 50 20 / .14) 32%, rgb(20 8 4 / .5) 85%); }
 .candle.is-lit::after { opacity: 1; }
 .card .candle.is-lit::after { opacity: .6; }
-.candle canvas { position: absolute; z-index: 2; pointer-events: none; }
+.candle canvas, .flame-glow { position: absolute; z-index: 2; pointer-events: none; }
+.flame-glow { border-radius: 50%; opacity: 0; will-change: opacity; background: radial-gradient(closest-side, rgb(255 205 120 / .5), rgb(255 165 70 / .2) 30%, rgb(255 140 50 / 0)); }
 
 /* Карточка товара: при наведении фото становится аркой из логотипа */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: clamp(1.75rem, 3vw, 2.75rem) var(--gap); }

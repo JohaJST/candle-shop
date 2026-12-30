@@ -1,5 +1,6 @@
 /** Снег на заднем фоне. Рядом с горящим пламенем снежинки тают. */
 import { litFlames } from "./flame.js";
+import { addTask, removeTask } from "./ticker.js";
 import { $, motionOff, setCookie } from "./utils.js";
 
 const MAX_FLAKES = 150;
@@ -11,7 +12,7 @@ export function initSnow() {
 
   const context = canvas.getContext("2d");
   const ratio = Math.min(devicePixelRatio || 1, 1.5);
-  let width, height, flakes, color, frame, last;
+  let width, height, flakes, color;
   let wind = 0;
   let targetWind = 0;
   let scrolled = scrollY;
@@ -64,9 +65,7 @@ export function initSnow() {
     context.restore();
   };
 
-  const step = (now) => {
-    const delta = Math.min((now - last) / 1000, 0.05);
-    last = now;
+  const step = (delta) => {
     wind += (targetWind - wind) * delta * 0.8;
     const shift = scrollY - scrolled;
     scrolled = scrollY;
@@ -100,19 +99,13 @@ export function initSnow() {
         context.fill();
       }
     });
-    frame = requestAnimationFrame(step);
   };
 
   const run = () => {
     const active = !("off" in canvas.dataset) && !document.hidden && !motionOff.matches;
-    if (active && !frame) {
-      last = performance.now();
-      scrolled = scrollY;
-      frame = requestAnimationFrame(step);
-    } else if (!active && frame) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    }
+    if (!active) return removeTask(step);
+    scrolled = scrollY;
+    addTask(step);
   };
 
   toggle?.addEventListener("click", () => {

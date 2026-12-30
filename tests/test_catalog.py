@@ -86,3 +86,24 @@ class CatalogTests(ShopTestCase):
         Product.objects.exclude(category__slug__in=["mini", "gift-boxes"]).update(is_active=False)
         self.assertEqual(count(), full)
         self.assertLess(full, 15)
+
+
+class VariantPhotoTests(ShopTestCase):
+    def test_every_colour_flower_decor_and_book_has_a_photo(self):
+        for product in Product.objects.prefetch_related("images", "options__value__group"):
+            shown = {image.option_id for image in product.images.all()}
+            for option in product.options.all():
+                if option.value.group.code != "aroma" and len(product.images.all()) > 1:
+                    self.assertIn(option.value_id, shown, f"{product}: {option}")
+
+    def test_page_starts_with_photo_and_scent_of_default_options(self):
+        response = self.client.get(f"/ru/candle/{self.pinecone.pk}/")
+        first = self.pinecone.images.first()
+        self.assertEqual(first.option, self.value(self.pinecone, "Пудровый"))
+        self.assertContains(response, f'data-slide="0" data-option="{first.option_id}">')
+        self.assertContains(response, 'data-scent="cinnamon"')
+
+    def test_cart_shows_photo_of_chosen_colour(self):
+        milk = self.value(self.pinecone, "Молочный")
+        self.add(self.pinecone, **{f"group_{milk.group_id}": milk.pk})
+        self.assertContains(self.client.get("/ru/cart/"), self.pinecone.images.get(option=milk).image.url)

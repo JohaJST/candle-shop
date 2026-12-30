@@ -52,3 +52,21 @@ python -c "import secrets; print(secrets.token_urlsafe(64))"
 3. Запустите `config.wsgi` за nginx с HTTPS. nginx должен отдавать `/media/`, сам выставлять `X-Forwarded-Proto` и `X-Forwarded-For` и не пропускать эти заголовки от клиента.
 
 Шрифты Prata, Golos Text и Marck Script распространяются по лицензии SIL Open Font License.
+
+### PythonAnywhere
+
+Бесплатного тарифа хватает. В консоли Bash:
+
+```bash
+git clone https://github.com/JohaJST/candle-shop.git && cd candle-shop
+bash deploy/pythonanywhere.sh
+```
+
+Скрипт ставит зависимости, создаёт `.env` со случайными ключом и паролем администратора, готовит базу и статику. Повторный запуск обновляет сайт и не трогает `.env`, базу и фото. Во вкладке Web укажите:
+
+| Поле | Значение |
+|---|---|
+| Virtualenv | `/home/ИМЯ/candle-shop/.venv` |
+| WSGI-файл | текст из `deploy/pythonanywhere_wsgi.py` |
+| Static files | `/static/` → `/home/ИМЯ/candle-shop/staticfiles`, `/media/` → `/home/ИМЯ/candle-shop/media` |
+| Force HTTPS | включено |

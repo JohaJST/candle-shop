@@ -116,7 +116,8 @@ def aromas(default):
     return [("aroma", key, 0, key == default) for key in AROMAS]
 
 
-# images: (файл, фитиль x%, фитиль y%, опция или None); options: (группа, ключ, доплата, по умолчанию)
+# Фото других цветов, цветов внутри и книг — примерка: перекрашенные исходные снимки, не настоящая съёмка.
+# images: (файл, фитиль x%, фитиль y%, "группа:ключ" варианта или None); options: (группа, ключ, доплата, по умолчанию)
 PRODUCTS = [
     {
         "category": "shaped",
@@ -133,7 +134,11 @@ PRODUCTS = [
             "Tashqarida sovuq tushganda o‘zingizni iliqlik, shinamlik va chiroyli detallar bilan o‘ragingiz keladi.\n\nG‘udda shaklidagi sham — bayramlarni eslatuvchi kichik buyum. Nozik kukunrang tus va nafis shakl qishki interyeringizni to‘ldiradi.\n\nUyingizga bayram kayfiyatini qo‘shing yoki yaqinlaringizga qish sehridan bir parcha sovg‘a qiling.",
             "When it gets colder outside, you want to surround yourself with warmth, comfort and beautiful details.\n\nThis pinecone candle is a small reminder of the holidays. Its gentle powder shade and graceful shape complete a winter interior.\n\nBring a festive mood into your home or give someone close a little winter magic.",
         ),
-        "images": [("pinecone", 47.2, 22.9, None)],
+        "images": [
+            ("pinecone", 47.2, 22.9, "color:powder"),
+            ("pinecone-milk", 47.2, 22.9, "color:milk"),
+            ("pinecone-chocolate", 47.2, 22.9, "color:chocolate"),
+        ],
         "options": [("color", "powder", 0, True), ("color", "milk", 0, False), ("color", "chocolate", 0, False), *aromas("cinnamon")],
     },
     {
@@ -150,7 +155,7 @@ PRODUCTS = [
             "Bu sham go‘yo o‘zida sehrning bir parchasini saqlaydi.\n\nNozik sutrang tuslar, pushti asos va markazdagi qirmizi atirgul sevgi, go‘zallik va haqiqiy mo‘jiza haqidagi ertakni eslatadi.\n\nErtakning bir parchasi sizning uyingizda ham yashasin.",
             "This candle seems to hold a little piece of magic.\n\nSoft milky tones, a pink base and a scarlet rose at its heart recall a fairy tale of love, beauty and real wonder.\n\nLet a little of that tale settle in your home.",
         ),
-        "images": [("rose", 53.2, 27.2, None)],
+        "images": [("rose", 53.2, 27.2, "color:scarlet"), ("rose-powder", 53.2, 27.2, "color:powder")],
         "options": [("color", "scarlet", 0, True), ("color", "powder", 0, False), *aromas("rose")],
     },
     {
@@ -186,7 +191,11 @@ PRODUCTS = [
             "Eng ommabop modellardan biri nihoyat KE Candles’da.\n\nG‘ayrioddiy shakl, nozik sutrang tus va har qanday interyerga mos minimalistik dizayn.\n\nAnchadan beri shunday sham istagan bo‘lsangiz, o‘zingizni yoki yaqinlaringizni xursand qilish vaqti keldi.",
             "One of the most loved and requested shapes has arrived at KE Candles.\n\nAn unusual form, a soft milky shade and a minimalist design that suits any interior.\n\nIf you have wanted one for a while, now is the time to treat yourself or someone close.",
         ),
-        "images": [("bubble", 48.9, 30.0, None)],
+        "images": [
+            ("bubble", 48.9, 30.0, "color:milk"),
+            ("bubble-powder", 48.9, 30.0, "color:powder"),
+            ("bubble-chocolate", 48.9, 30.0, "color:chocolate"),
+        ],
         "options": [("color", "milk", 0, True), ("color", "powder", 0, False), ("color", "chocolate", 0, False), *aromas("vanilla")],
     },
     {
@@ -203,7 +212,7 @@ PRODUCTS = [
             "Tabiiy mum va stakan tubidagi shaffof qatlamda qotgan quritilgan gullar.\n\nTo‘yingan hid butun xonani to‘ldiradi.\n\nShinam oqshomlar va sovg‘a uchun juda mos.",
             "Natural wax with dried flowers suspended in a clear layer at the bottom of the glass.\n\nIts rich scent fills the whole room.\n\nPerfect for cosy evenings and as a gift.",
         ),
-        "images": [("violet-meadow", 51.9, 14.3, None)],
+        "images": [("violet-meadow", 51.9, 14.3, "flower:violet"), ("violet-meadow-pink", 51.9, 14.3, "flower:pink")],
         "options": [("flower", "violet", 0, True), ("flower", "pink", 0, False), *aromas("lavender")],
     },
     {
@@ -221,7 +230,7 @@ PRODUCTS = [
             "Har bir detalda noziklik. Bezakli gulchalari bor sevimli shamimiz yangi ko‘rinishda.\n\nIlgari u faqat ko‘k gulchalar bilan edi, endi esa nozik pushti tusni qo‘shdik. Ikki variant — ikki xil kayfiyat, lekin bir xil shinam muhit.\n\nInteryer uchun ajoyib urg‘u yoki yaqin insoningizga yoqimli sovg‘a.",
             "Tenderness in every detail. Our favourite flower candle has a new look.\n\nIt used to come only with blue flowers, and now we have added a gentle pink. Two versions, two moods, the same cosy atmosphere.\n\nA lovely accent for your interior or a sweet gift for someone close.",
         ),
-        "images": [("tenderness", 52.6, 29.6, None)],
+        "images": [("tenderness", 52.6, 29.6, "flower:pink"), ("tenderness-violet", 52.6, 29.6, "flower:violet")],
         "options": [("flower", "pink", 0, True), ("flower", "violet", 0, False), *aromas("rose")],
     },
     {
@@ -257,7 +266,12 @@ PRODUCTS = [
             "Mini stakandagi xushbo‘y sham. Ortiqcha o‘tkir bo‘lmagan yoqimli, yengil hid taratadi.\n\nDizayn esa sizning didingizga ko‘ra. Sariq yoki havorang bezak, istalgan boshqa tus yoki umuman bezaksiz variantni tanlash mumkin. Variantni siz bilan birga yaratamiz!",
             "A scented candle in a tiny glass. It gives a pleasant, light scent that is never too sweet.\n\nThe design is up to you. Choose yellow or light blue decoration, any other shade, or leave the candle plain. We will create it together with you!",
         ),
-        "images": [("mini-decor", None, None, "yellow"), ("mini-plain", 48.9, 37.5, "none")],
+        "images": [
+            ("mini-decor", None, None, "decor:yellow"),
+            ("mini-blue", None, None, "decor:blue"),
+            ("mini-custom", None, None, "decor:custom"),
+            ("mini-plain", 48.9, 37.5, "decor:none"),
+        ],
         "options": [("decor", "yellow", 10_000, True), ("decor", "blue", 10_000, False), ("decor", "custom", 10_000, False), ("decor", "none", 0, False), *aromas("cotton")],
     },
     {
@@ -274,7 +288,10 @@ PRODUCTS = [
             "Shunchaki sovg‘a emas, tayyor muhit. Hid, sevimli hikoya va shinamlik bitta qutida chiroyli jamlangan.\n\nKitobni tanlang, biz esa qutini yig‘ib, lenta bilan bog‘laymiz.\n\nAlohida insonlar va alohida lahzalar uchun juda mos.",
             "More than a gift: a whole atmosphere. Scent, a favourite story and comfort, beautifully packed in one box.\n\nChoose the book, and we will put the box together and tie it with a ribbon.\n\nPerfect for special people and special moments.",
         ),
-        "images": [("gift-box", None, None, None)],
+        "images": [
+            ("gift-box", None, None, "book:walk"),
+            *((f"gift-{key}", None, None, f"book:{key}") for key in GROUPS["book"][3] if key != "walk"),
+        ],
         "options": [("book", key, 0, key == "walk") for key in GROUPS["book"][3]] + aromas("lavender"),
     },
 ]

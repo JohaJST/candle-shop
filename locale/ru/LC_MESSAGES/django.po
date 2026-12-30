@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KE Candles\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 00:09+0500\n"
+"POT-Creation-Date: 2026-12-30 08:43+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,28 +34,72 @@ msgstr "Корзина заполнена. Сначала уберите что-
 msgid "Added to basket"
 msgstr "Добавлено в корзину"
 
-#: .\apps\catalog\admin.py:24
-msgid "Preview"
-msgstr "Просмотр"
+#: .\apps\catalog\admin.py:30
+#| msgid "What will be sent"
+msgid "What can be chosen"
+msgstr "Что можно выбрать"
 
-#: .\apps\catalog\admin.py:44
-msgid "Name, description, category or option in any language"
-msgstr "Название, описание, категория или опция на любом языке"
+#: .\apps\catalog\admin.py:31
+msgid ""
+"Tick everything this candle comes in. Set surcharges below after saving."
+msgstr ""
+"Отметьте всё, в чём бывает эта свеча. Доплаты появятся ниже после "
+"сохранения."
 
-#: .\apps\catalog\admin.py:55
-msgid "Dates"
-msgstr "Даты"
+#: .\apps\catalog\admin.py:49
+msgid "Flame"
+msgstr "Пламя"
 
-#: .\apps\catalog\admin.py:65 .\apps\catalog\models.py:172
-#: .\apps\catalog\models.py:199
+#: .\apps\catalog\admin.py:56
+msgid "Click the tip of the wick: the flame will burn there."
+msgstr "Нажмите на кончик фитиля: там будет гореть пламя."
+
+#: .\apps\catalog\admin.py:57
+#| msgid "Where the flame burns on the photo"
+msgid "No flame on this photo"
+msgstr "Без пламени на этом фото"
+
+#: .\apps\catalog\admin.py:63
+#| msgid "Option"
+msgid "Any option"
+msgstr "Для любого варианта"
+
+#: .\apps\catalog\admin.py:79
+msgid "Surcharges and default choice"
+msgstr "Доплаты и выбор по умолчанию"
+
+#: .\apps\catalog\admin.py:91 .\apps\catalog\admin.py:147
+#: .\apps\catalog\models.py:193 .\apps\catalog\models.py:220
 msgid "Photo"
 msgstr "Фото"
 
-#: .\apps\catalog\admin.py:69
-msgid "Price"
-msgstr "Цена"
+#: .\apps\catalog\admin.py:95
+msgid "With a photo"
+msgstr "С фото"
 
-#: .\apps\catalog\admin.py:81
+#: .\apps\catalog\admin.py:95
+#| msgid "Without @"
+msgid "Without a photo"
+msgstr "Без фото"
+
+#: .\apps\catalog\admin.py:113
+msgid "Name, description, category or option in any language"
+msgstr "Название, описание, категория или опция на любом языке"
+
+#: .\apps\catalog\admin.py:120
+#| msgid "Main menu"
+msgid "Main"
+msgstr "Главное"
+
+#: .\apps\catalog\admin.py:122 .\apps\catalog\models.py:80
+msgid "Options"
+msgstr "Варианты"
+
+#: .\apps\catalog\admin.py:123
+msgid "Extra"
+msgstr "Дополнительно"
+
+#: .\apps\catalog\admin.py:159
 #, python-format
 msgid "%(count)d product updated."
 msgid_plural "%(count)d products updated."
@@ -64,23 +108,23 @@ msgstr[1] "Обновлено %(count)d товара."
 msgstr[2] "Обновлено %(count)d товаров."
 msgstr[3] "Обновлено %(count)d товаров."
 
-#: .\apps\catalog\admin.py:84
+#: .\apps\catalog\admin.py:162
 msgid "Show on site"
 msgstr "Показать на сайте"
 
-#: .\apps\catalog\admin.py:88
+#: .\apps\catalog\admin.py:166
 msgid "Hide from site"
 msgstr "Скрыть с сайта"
 
-#: .\apps\catalog\admin.py:105 .\apps\catalog\models.py:102
+#: .\apps\catalog\admin.py:183 .\apps\catalog\models.py:118
 msgid "Products"
 msgstr "Товары"
 
-#: .\apps\catalog\admin.py:128 .\apps\catalog\models.py:58
+#: .\apps\catalog\admin.py:206 .\apps\catalog\models.py:67
 msgid "Colour"
 msgstr "Цвет"
 
-#: .\apps\catalog\apps.py:7 .\templates\catalog\detail.html:14
+#: .\apps\catalog\apps.py:7 .\templates\catalog\detail.html:15
 #: .\templates\catalog\home.html:28 .\templates\partials\footer.html:6
 #: .\templates\partials\navbar.html:9
 msgid "Catalogue"
@@ -90,12 +134,12 @@ msgstr "Каталог"
 msgid "The image must be smaller than 5 MB."
 msgstr "Фото должно быть меньше 5 МБ."
 
-#: .\apps\catalog\images.py:32
+#: .\apps\catalog\images.py:34
 msgid "Upload a JPG, PNG or WebP photo."
 msgstr "Загрузите фото JPG, PNG или WebP."
 
 #: .\apps\catalog\models.py:17 .\apps\catalog\models.py:38
-#: .\apps\catalog\models.py:55 .\apps\catalog\models.py:84
+#: .\apps\catalog\models.py:64 .\apps\catalog\models.py:100
 msgid "Name"
 msgstr "Название"
 
@@ -104,16 +148,16 @@ msgid "Slug"
 msgstr "Адрес (slug)"
 
 #: .\apps\catalog\models.py:19 .\apps\catalog\models.py:42
-#: .\apps\catalog\models.py:60 .\apps\catalog\models.py:93
-#: .\apps\catalog\models.py:196
+#: .\apps\catalog\models.py:76 .\apps\catalog\models.py:109
+#: .\apps\catalog\models.py:217
 msgid "Order"
 msgstr "Порядок"
 
-#: .\apps\catalog\models.py:20 .\apps\catalog\models.py:92
+#: .\apps\catalog\models.py:20 .\apps\catalog\models.py:108
 msgid "Shown on site"
 msgstr "Показывать на сайте"
 
-#: .\apps\catalog\models.py:23 .\apps\catalog\models.py:83
+#: .\apps\catalog\models.py:23 .\apps\catalog\models.py:99
 #: .\templates\catalog\_filters.html:22
 msgid "Category"
 msgstr "Категория"
@@ -142,7 +186,7 @@ msgstr "Вид"
 msgid "Use as catalogue filter"
 msgstr "Использовать как фильтр каталога"
 
-#: .\apps\catalog\models.py:45 .\apps\catalog\models.py:54
+#: .\apps\catalog\models.py:45 .\apps\catalog\models.py:63
 msgid "Option type"
 msgstr "Вид уточнения"
 
@@ -150,102 +194,132 @@ msgstr "Вид уточнения"
 msgid "Option types"
 msgstr "Виды уточнений"
 
-#: .\apps\catalog\models.py:56
+#: .\apps\catalog\models.py:57
+msgid "Vanilla flower"
+msgstr "Цветок ванили"
+
+#: .\apps\catalog\models.py:58
+msgid "Lavender"
+msgstr "Лаванда"
+
+#: .\apps\catalog\models.py:59
+msgid "Orange and cinnamon"
+msgstr "Апельсин и корица"
+
+#: .\apps\catalog\models.py:60
+msgid "Rose"
+msgstr "Роза"
+
+#: .\apps\catalog\models.py:61
+#| msgid "Buttons"
+msgid "Cotton"
+msgstr "Хлопок"
+
+#: .\apps\catalog\models.py:65
 msgid "Note"
 msgstr "Пояснение"
 
-#: .\apps\catalog\models.py:63 .\apps\catalog\models.py:155
+#: .\apps\catalog\models.py:70
+msgid "Drawing on the photo"
+msgstr "Рисунок на фото"
+
+#: .\apps\catalog\models.py:74
+#| msgid "The photo opens when the customer picks this option"
+msgid ""
+"For scents: appears over the candle photo when the customer picks this "
+"option"
+msgstr ""
+"Для ароматов: появляется поверх фото свечи, когда покупатель выбирает этот "
+"вариант"
+
+#: .\apps\catalog\models.py:79 .\apps\catalog\models.py:176
 msgid "Option"
 msgstr "Вариант"
 
-#: .\apps\catalog\models.py:64
-msgid "Options"
-msgstr "Варианты"
-
-#: .\apps\catalog\models.py:85
+#: .\apps\catalog\models.py:101
 msgid "Short description"
 msgstr "Краткое описание"
 
-#: .\apps\catalog\models.py:86
+#: .\apps\catalog\models.py:102
 msgid "Description"
 msgstr "Описание"
 
-#: .\apps\catalog\models.py:87 .\templates\catalog\_filters.html:48
+#: .\apps\catalog\models.py:103 .\templates\catalog\_filters.html:48
 msgid "Price, sum"
 msgstr "Цена, сум"
 
-#: .\apps\catalog\models.py:88
+#: .\apps\catalog\models.py:104
 msgid "Volume, ml"
 msgstr "Объём, мл"
 
-#: .\apps\catalog\models.py:89
+#: .\apps\catalog\models.py:105
 msgid "Burning time, hours"
 msgstr "Время горения, часов"
 
-#: .\apps\catalog\models.py:90 .\templates\catalog\_card.html:6
+#: .\apps\catalog\models.py:106 .\templates\catalog\_card.html:6
 msgid "New"
 msgstr "Новинка"
 
-#: .\apps\catalog\models.py:91
+#: .\apps\catalog\models.py:107
 msgid "Available to order"
 msgstr "Можно заказать"
 
-#: .\apps\catalog\models.py:94
+#: .\apps\catalog\models.py:110
 msgid "Created"
 msgstr "Создано"
 
-#: .\apps\catalog\models.py:95
+#: .\apps\catalog\models.py:111
 msgid "Updated"
 msgstr "Изменено"
 
-#: .\apps\catalog\models.py:101 .\apps\catalog\models.py:154
-#: .\apps\catalog\models.py:170
+#: .\apps\catalog\models.py:117 .\apps\catalog\models.py:175
+#: .\apps\catalog\models.py:191
 msgid "Product"
 msgstr "Товар"
 
-#: .\apps\catalog\models.py:156
+#: .\apps\catalog\models.py:177
 msgid "Extra price, sum"
 msgstr "Доплата, сум"
 
-#: .\apps\catalog\models.py:157
+#: .\apps\catalog\models.py:178
 msgid "Selected by default"
 msgstr "Выбрано сразу"
 
-#: .\apps\catalog\models.py:160
+#: .\apps\catalog\models.py:181
 msgid "Product option"
 msgstr "Вариант товара"
 
-#: .\apps\catalog\models.py:161
+#: .\apps\catalog\models.py:182
 msgid "Product options"
 msgstr "Варианты товара"
 
-#: .\apps\catalog\models.py:189
+#: .\apps\catalog\models.py:210
 msgid "Show for option"
 msgstr "Показать для варианта"
 
-#: .\apps\catalog\models.py:190
+#: .\apps\catalog\models.py:211
 msgid "The photo opens when the customer picks this option"
 msgstr "Фото откроется, когда покупатель выберет этот вариант"
 
-#: .\apps\catalog\models.py:193
+#: .\apps\catalog\models.py:214
 #, python-format
 msgid "Wick, % from left"
 msgstr "Фитиль, % слева"
 
-#: .\apps\catalog\models.py:193
+#: .\apps\catalog\models.py:214
 msgid "Where the flame burns on the photo"
 msgstr "Где на фото горит пламя"
 
-#: .\apps\catalog\models.py:195
+#: .\apps\catalog\models.py:216
 #, python-format
 msgid "Wick, % from top"
 msgstr "Фитиль, % сверху"
 
-#: .\apps\catalog\models.py:200
+#: .\apps\catalog\models.py:221
 msgid "Photos"
 msgstr "Фото"
 
-#: .\apps\catalog\models.py:212
+#: .\apps\catalog\models.py:233
 msgid "Fill in both wick coordinates or leave both empty."
 msgstr "Заполните обе координаты фитиля или оставьте обе пустыми."
 
@@ -265,11 +339,7 @@ msgstr "Сначала дешевле"
 msgid "Price: high to low"
 msgstr "Сначала дороже"
 
-#: .\apps\core\admin.py:11
-msgid "Shop management"
-msgstr "Управление магазином"
-
-#: .\apps\core\apps.py:7
+#: .\apps\core\apps.py:7 .\apps\core\site.py:11
 msgid "Site"
 msgstr "Сайт"
 
@@ -293,7 +363,7 @@ msgstr "Текст «О нас»"
 msgid "Delivery terms"
 msgstr "Условия доставки"
 
-#: .\apps\core\models.py:14 .\templates\catalog\detail.html:90
+#: .\apps\core\models.py:14 .\templates\catalog\detail.html:96
 msgid "Candle care"
 msgstr "Уход за свечой"
 
@@ -320,6 +390,41 @@ msgstr "Падающий снег"
 #: .\apps\core\models.py:26 .\apps\core\models.py:27
 msgid "Site settings"
 msgstr "Настройки сайта"
+
+#: .\apps\core\site.py:10
+msgid "Shop"
+msgstr "Магазин"
+
+#: .\apps\core\site.py:12
+msgid "Access and history"
+msgstr "Доступ и история"
+
+#: .\apps\core\site.py:19
+msgid "Shop management"
+msgstr "Управление магазином"
+
+#: .\apps\core\site.py:54
+#| msgid "Show on site"
+msgid "on site"
+msgstr "на сайте"
+
+#: .\apps\core\site.py:55
+msgid "hidden"
+msgstr "скрыто"
+
+#: .\apps\core\site.py:56
+#| msgid "Sold out"
+msgid "sold out"
+msgstr "нет в наличии"
+
+#: .\apps\core\site.py:57
+msgid "without a photo"
+msgstr "без фото"
+
+#: .\apps\core\site.py:70
+#, python-format
+msgid "%(name)s: new"
+msgstr "%(name)s: новая запись"
 
 #: .\apps\core\templatetags\money.py:9
 #, python-format
@@ -350,6 +455,74 @@ msgstr "Адрес изменился, или эта свеча больше н�
 msgid "Go to the catalogue"
 msgstr "Перейти в каталог"
 
+#: .\templates\admin\index.html:6
+msgid "Quick actions"
+msgstr "Быстрые действия"
+
+#: .\templates\admin\index.html:7
+#| msgid "All candles"
+msgid "Add a candle"
+msgstr "Добавить свечу"
+
+#: .\templates\admin\index.html:7
+msgid "Name, price, photo, options"
+msgstr "Название, цена, фото, варианты"
+
+#: .\templates\admin\index.html:8
+#| msgid "Product options"
+msgid "Products and prices"
+msgstr "Товары и цены"
+
+#: .\templates\admin\index.html:8
+msgid "Change a price, hide or mark as sold out"
+msgstr "Изменить цену, скрыть, отметить «нет в наличии»"
+
+#: .\templates\admin\index.html:9
+msgid "Scents, colours, books"
+msgstr "Ароматы, цвета, книги"
+
+#: .\templates\admin\index.html:9
+msgid "What the customer can choose"
+msgstr "Что может выбрать покупатель"
+
+#: .\templates\admin\index.html:10
+#| msgid "Site settings"
+msgid "Site texts"
+msgstr "Тексты сайта"
+
+#: .\templates\admin\index.html:10
+msgid "Greeting, delivery, Telegram, snow"
+msgstr "Приветствие, доставка, Telegram, снег"
+
+#: .\templates\admin\index.html:14
+#| msgid "Choose a candle"
+msgid "How to add a candle"
+msgstr "Как добавить свечу"
+
+#: .\templates\admin\index.html:16
+msgid "Press “Add a candle”, choose a category and enter the price."
+msgstr "Нажмите «Добавить свечу», выберите категорию и укажите цену."
+
+#: .\templates\admin\index.html:17
+msgid ""
+"Fill in the texts. Three tabs are three languages; an empty language shows "
+"the Russian text."
+msgstr ""
+"Заполните тексты. Три вкладки — три языка; если язык пустой, покажется "
+"русский текст."
+
+#: .\templates\admin\index.html:18
+msgid "Tick the scents and colours this candle comes in and save."
+msgstr "Отметьте галочками ароматы и цвета этой свечи и сохраните."
+
+#: .\templates\admin\index.html:19
+msgid ""
+"Upload photos. For each one choose the option it shows and click the tip of "
+"the wick: the flame will burn there."
+msgstr ""
+"Загрузите фото. Для каждого выберите вариант, который на нём показан, и "
+"нажмите на кончик фитиля: там будет гореть пламя."
+
 #: .\templates\base.html:6
 msgid "handmade scented candles"
 msgstr "авторские ароматические свечи"
@@ -366,15 +539,15 @@ msgstr "Что-то пошло не так. Попробуйте ещё раз."
 msgid "Open basket"
 msgstr "Открыть корзину"
 
-#: .\templates\cart\_contents.html:16 .\templates\catalog\detail.html:68
+#: .\templates\cart\_contents.html:16 .\templates\catalog\detail.html:74
 msgid "Decrease"
 msgstr "Уменьшить"
 
-#: .\templates\cart\_contents.html:17 .\templates\catalog\detail.html:69
+#: .\templates\cart\_contents.html:17 .\templates\catalog\detail.html:75
 msgid "Quantity"
 msgstr "Количество"
 
-#: .\templates\cart\_contents.html:18 .\templates\catalog\detail.html:70
+#: .\templates\cart\_contents.html:18 .\templates\catalog\detail.html:76
 msgid "Increase"
 msgstr "Увеличить"
 
@@ -432,7 +605,7 @@ msgstr "Выберите свечу, и она будет ждать вас зд
 msgid "Basket"
 msgstr "Корзина"
 
-#: .\templates\catalog\_card.html:6 .\templates\catalog\detail.html:74
+#: .\templates\catalog\_card.html:6 .\templates\catalog\detail.html:80
 msgid "Sold out"
 msgstr "Нет в наличии"
 
@@ -446,7 +619,7 @@ msgstr "от %(price)s"
 msgid "Add “%(name)s” to basket"
 msgstr "Добавить «%(name)s» в корзину"
 
-#: .\templates\catalog\_card.html:16 .\templates\catalog\detail.html:72
+#: .\templates\catalog\_card.html:16 .\templates\catalog\detail.html:78
 msgid "Add to basket"
 msgstr "В корзину"
 
@@ -523,46 +696,46 @@ msgstr "Показать все свечи"
 msgid "Pages"
 msgstr "Страницы"
 
-#: .\templates\catalog\detail.html:13
+#: .\templates\catalog\detail.html:14
 msgid "Breadcrumbs"
 msgstr "Путь по сайту"
 
-#: .\templates\catalog\detail.html:31
+#: .\templates\catalog\detail.html:37
 #, python-format
 msgid "Photo %(n)s"
 msgstr "Фото %(n)s"
 
-#: .\templates\catalog\detail.html:35
+#: .\templates\catalog\detail.html:41
 msgid "Blow out"
 msgstr "Задуть"
 
-#: .\templates\catalog\detail.html:35 .\templates\catalog\detail.html:36
+#: .\templates\catalog\detail.html:41 .\templates\catalog\detail.html:42
 msgid "Light the candle"
 msgstr "Зажечь свечу"
 
-#: .\templates\catalog\detail.html:83
+#: .\templates\catalog\detail.html:89
 msgid "Volume"
 msgstr "Объём"
 
-#: .\templates\catalog\detail.html:83
+#: .\templates\catalog\detail.html:89
 #, python-format
 msgid "%(n)s ml"
 msgstr "%(n)s мл"
 
-#: .\templates\catalog\detail.html:84
+#: .\templates\catalog\detail.html:90
 msgid "Burning time"
 msgstr "Время горения"
 
-#: .\templates\catalog\detail.html:84
+#: .\templates\catalog\detail.html:90
 #, python-format
 msgid "%(n)s h"
 msgstr "%(n)s ч"
 
-#: .\templates\catalog\detail.html:89 .\templates\catalog\home.html:66
+#: .\templates\catalog\detail.html:95 .\templates\catalog\home.html:66
 msgid "Delivery"
 msgstr "Доставка"
 
-#: .\templates\catalog\detail.html:96
+#: .\templates\catalog\detail.html:102
 msgid "You may also like"
 msgstr "Вам может понравиться"
 
@@ -650,3 +823,12 @@ msgstr "Сменить светлую и тёмную тему"
 #: .\templates\partials\navbar.html:29
 msgid "Menu"
 msgstr "Меню"
+
+#~ msgid "Preview"
+#~ msgstr "Просмотр"
+
+#~ msgid "Dates"
+#~ msgstr "Даты"
+
+#~ msgid "Price"
+#~ msgstr "Цена"

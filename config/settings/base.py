@@ -4,6 +4,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from csp.constants import NONE, SELF
+from django.core.exceptions import ImproperlyConfigured
 from django.utils.translation import gettext_lazy as _
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -22,7 +23,7 @@ ADMIN_URL = os.environ.get("ADMIN_URL", "admin/").strip("/") + "/"
 # --- Приложения -----------------------------------------------------------
 INSTALLED_APPS = [
     "modeltranslation",  # обязан стоять до admin
-    "django.contrib.admin",
+    "config.admin.ShopAdminConfig",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -72,13 +73,17 @@ TEMPLATES = [
 ]
 
 # --- База данных ----------------------------------------------------------
+SQLITE_JOURNAL = os.environ.get("SQLITE_JOURNAL", "WAL").upper()
+if SQLITE_JOURNAL not in {"WAL", "DELETE", "TRUNCATE"}:
+    raise ImproperlyConfigured("SQLITE_JOURNAL: WAL, DELETE или TRUNCATE")
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
         "OPTIONS": {
             "transaction_mode": "IMMEDIATE",
-            "init_command": "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;",
+            # WAL не работает на сетевых дисках (PythonAnywhere): там нужен SQLITE_JOURNAL=DELETE.
+            "init_command": f"PRAGMA journal_mode={SQLITE_JOURNAL}; PRAGMA synchronous=NORMAL;",
         },
     }
 }

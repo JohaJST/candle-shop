@@ -1,0 +1,25 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+{% block content %}
+<div id="content-main">
+  {% if perms.catalog.view_product %}
+  <nav class="ke-tiles" aria-label="{% trans 'Quick actions' %}">
+    {% if perms.catalog.add_product %}<a class="ke-tile ke-tile--main" href="{% url 'admin:catalog_product_add' %}"><strong>{% trans "Add a candle" %}</strong><span>{% trans "Name, price, photo, options" %}</span></a>{% endif %}
+    <a class="ke-tile" href="{% url 'admin:catalog_product_changelist' %}"><strong>{% trans "Products and prices" %}</strong><span>{% trans "Change a price, hide or mark as sold out" %}</span></a>
+    <a class="ke-tile" href="{% url 'admin:catalog_optionvalue_changelist' %}"><strong>{% trans "Scents, colours, books" %}</strong><span>{% trans "What the customer can choose" %}</span></a>
+    {% if perms.core.change_sitesettings %}<a class="ke-tile" href="{% url 'admin:core_sitesettings_change' 1 %}"><strong>{% trans "Site texts" %}</strong><span>{% trans "Greeting, delivery, Telegram, snow" %}</span></a>{% endif %}
+  </nav>
+  {% if shop %}<ul class="ke-stats">{% for item in shop %}<li><a href="{{ item.url }}"><b>{{ item.count }}</b> {{ item.label }}</a></li>{% endfor %}</ul>{% endif %}
+  <details class="ke-help">
+    <summary>{% trans "How to add a candle" %}</summary>
+    <ol>
+      <li>{% trans "Press “Add a candle”, choose a category and enter the price." %}</li>
+      <li>{% trans "Fill in the texts. Three tabs are three languages; an empty language shows the Russian text." %}</li>
+      <li>{% trans "Tick the scents and colours this candle comes in and save." %}</li>
+      <li>{% trans "Upload photos. For each one choose the option it shows and click the tip of the wick: the flame will burn there." %}</li>
+    </ol>
+  </details>
+  {% endif %}
+  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+{% endblock %}

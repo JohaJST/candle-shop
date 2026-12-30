@@ -51,11 +51,27 @@ class OptionGroup(models.Model):
 
 
 class OptionValue(models.Model):
+    class Scene(models.TextChoices):
+        """Рисунок, который ложится на фото свечи при выборе аромата."""
+
+        VANILLA = "vanilla", _("Vanilla flower")
+        LAVENDER = "lavender", _("Lavender")
+        CINNAMON = "cinnamon", _("Orange and cinnamon")
+        ROSE = "rose", _("Rose")
+        COTTON = "cotton", _("Cotton")
+
     group = models.ForeignKey(OptionGroup, models.CASCADE, related_name="values", verbose_name=_("Option type"))
     name = models.CharField(_("Name"), max_length=100)
     note = models.CharField(_("Note"), max_length=120, blank=True)
     color = models.CharField(
         _("Colour"), max_length=7, blank=True, validators=[RegexValidator(r"^#[0-9a-fA-F]{6}$")], help_text="#A1B2C3"
+    )
+    scene = models.CharField(
+        _("Drawing on the photo"),
+        max_length=12,
+        blank=True,
+        choices=Scene,
+        help_text=_("For scents: appears over the candle photo when the customer picks this option"),
     )
     order = models.PositiveSmallIntegerField(_("Order"), default=0)
 
@@ -124,6 +140,11 @@ class Product(models.Model):
         for entry in groups.values():
             entry["selected"] = next((o for o in entry["options"] if o.is_default), entry["options"][0])
         return list(groups.values())
+
+    @cached_property
+    def selected_scent(self):
+        """Вариант с рисунком, выбранный сразу при открытии страницы."""
+        return next((g["selected"].value for g in self.option_groups if g["selected"].value.scene), None)
 
     @cached_property
     def min_price(self):
