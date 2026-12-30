@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 08:43+0500\n"
+"POT-Creation-Date: 2026-12-30 09:01+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -65,7 +65,8 @@ msgid "Surcharges and default choice"
 msgstr ""
 
 #: .\apps\catalog\admin.py:91 .\apps\catalog\admin.py:147
-#: .\apps\catalog\models.py:193 .\apps\catalog\models.py:220
+#: .\apps\catalog\models.py:82 .\apps\catalog\models.py:210
+#: .\apps\catalog\models.py:233
 msgid "Photo"
 msgstr ""
 
@@ -85,7 +86,7 @@ msgstr ""
 msgid "Main"
 msgstr ""
 
-#: .\apps\catalog\admin.py:122 .\apps\catalog\models.py:80
+#: .\apps\catalog\admin.py:122 .\apps\catalog\models.py:92
 msgid "Options"
 msgstr ""
 
@@ -108,11 +109,15 @@ msgstr ""
 msgid "Hide from site"
 msgstr ""
 
-#: .\apps\catalog\admin.py:183 .\apps\catalog\models.py:118
+#: .\apps\catalog\admin.py:183 .\apps\catalog\models.py:135
 msgid "Products"
 msgstr ""
 
-#: .\apps\catalog\admin.py:206 .\apps\catalog\models.py:67
+#: .\apps\catalog\admin.py:208
+msgid "Preview"
+msgstr ""
+
+#: .\apps\catalog\admin.py:212 .\apps\catalog\models.py:72
 msgid "Colour"
 msgstr ""
 
@@ -130,183 +135,187 @@ msgstr ""
 msgid "Upload a JPG, PNG or WebP photo."
 msgstr ""
 
-#: .\apps\catalog\models.py:17 .\apps\catalog\models.py:38
-#: .\apps\catalog\models.py:64 .\apps\catalog\models.py:100
+#: .\apps\catalog\models.py:22 .\apps\catalog\models.py:43
+#: .\apps\catalog\models.py:69 .\apps\catalog\models.py:117
 msgid "Name"
 msgstr ""
 
-#: .\apps\catalog\models.py:18
+#: .\apps\catalog\models.py:23
 msgid "Slug"
 msgstr ""
 
-#: .\apps\catalog\models.py:19 .\apps\catalog\models.py:42
-#: .\apps\catalog\models.py:76 .\apps\catalog\models.py:109
-#: .\apps\catalog\models.py:217
+#: .\apps\catalog\models.py:24 .\apps\catalog\models.py:47
+#: .\apps\catalog\models.py:88 .\apps\catalog\models.py:126
+#: .\apps\catalog\models.py:230
 msgid "Order"
 msgstr ""
 
-#: .\apps\catalog\models.py:20 .\apps\catalog\models.py:108
+#: .\apps\catalog\models.py:25 .\apps\catalog\models.py:125
 msgid "Shown on site"
 msgstr ""
 
-#: .\apps\catalog\models.py:23 .\apps\catalog\models.py:99
+#: .\apps\catalog\models.py:28 .\apps\catalog\models.py:116
 #: .\templates\catalog\_filters.html:22
 msgid "Category"
 msgstr ""
 
-#: .\apps\catalog\models.py:24
+#: .\apps\catalog\models.py:29
 msgid "Categories"
 msgstr ""
 
-#: .\apps\catalog\models.py:35
+#: .\apps\catalog\models.py:40
 msgid "Buttons"
 msgstr ""
 
-#: .\apps\catalog\models.py:36
+#: .\apps\catalog\models.py:41
 msgid "Colour circles"
 msgstr ""
 
-#: .\apps\catalog\models.py:39
+#: .\apps\catalog\models.py:44
 msgid "Code"
 msgstr ""
 
-#: .\apps\catalog\models.py:40
+#: .\apps\catalog\models.py:45
 msgid "Display"
 msgstr ""
 
-#: .\apps\catalog\models.py:41
+#: .\apps\catalog\models.py:46
 msgid "Use as catalogue filter"
 msgstr ""
 
-#: .\apps\catalog\models.py:45 .\apps\catalog\models.py:63
+#: .\apps\catalog\models.py:50 .\apps\catalog\models.py:68
 msgid "Option type"
 msgstr ""
 
-#: .\apps\catalog\models.py:46
+#: .\apps\catalog\models.py:51
 msgid "Option types"
 msgstr ""
 
-#: .\apps\catalog\models.py:57
+#: .\apps\catalog\models.py:62
 msgid "Vanilla flower"
 msgstr ""
 
-#: .\apps\catalog\models.py:58
+#: .\apps\catalog\models.py:63
 msgid "Lavender"
 msgstr ""
 
-#: .\apps\catalog\models.py:59
+#: .\apps\catalog\models.py:64
 msgid "Orange and cinnamon"
 msgstr ""
 
-#: .\apps\catalog\models.py:60
+#: .\apps\catalog\models.py:65
 msgid "Rose"
 msgstr ""
 
-#: .\apps\catalog\models.py:61
+#: .\apps\catalog\models.py:66
 msgid "Cotton"
 msgstr ""
 
-#: .\apps\catalog\models.py:65
+#: .\apps\catalog\models.py:70
 msgid "Note"
 msgstr ""
 
-#: .\apps\catalog\models.py:70
+#: .\apps\catalog\models.py:75
 msgid "Drawing on the photo"
 msgstr ""
 
-#: .\apps\catalog\models.py:74
+#: .\apps\catalog\models.py:79
 msgid ""
 "For scents: appears over the candle photo when the customer picks this option"
 msgstr ""
 
-#: .\apps\catalog\models.py:79 .\apps\catalog\models.py:176
+#: .\apps\catalog\models.py:86
+msgid "Shown on the choice button and in the corner of the candle photo"
+msgstr ""
+
+#: .\apps\catalog\models.py:91 .\apps\catalog\models.py:193
 msgid "Option"
 msgstr ""
 
-#: .\apps\catalog\models.py:101
+#: .\apps\catalog\models.py:118
 msgid "Short description"
 msgstr ""
 
-#: .\apps\catalog\models.py:102
+#: .\apps\catalog\models.py:119
 msgid "Description"
 msgstr ""
 
-#: .\apps\catalog\models.py:103 .\templates\catalog\_filters.html:48
+#: .\apps\catalog\models.py:120 .\templates\catalog\_filters.html:48
 msgid "Price, sum"
 msgstr ""
 
-#: .\apps\catalog\models.py:104
+#: .\apps\catalog\models.py:121
 msgid "Volume, ml"
 msgstr ""
 
-#: .\apps\catalog\models.py:105
+#: .\apps\catalog\models.py:122
 msgid "Burning time, hours"
 msgstr ""
 
-#: .\apps\catalog\models.py:106 .\templates\catalog\_card.html:6
+#: .\apps\catalog\models.py:123 .\templates\catalog\_card.html:6
 msgid "New"
 msgstr ""
 
-#: .\apps\catalog\models.py:107
+#: .\apps\catalog\models.py:124
 msgid "Available to order"
 msgstr ""
 
-#: .\apps\catalog\models.py:110
+#: .\apps\catalog\models.py:127
 msgid "Created"
 msgstr ""
 
-#: .\apps\catalog\models.py:111
+#: .\apps\catalog\models.py:128
 msgid "Updated"
 msgstr ""
 
-#: .\apps\catalog\models.py:117 .\apps\catalog\models.py:175
-#: .\apps\catalog\models.py:191
+#: .\apps\catalog\models.py:134 .\apps\catalog\models.py:192
+#: .\apps\catalog\models.py:208
 msgid "Product"
 msgstr ""
 
-#: .\apps\catalog\models.py:177
+#: .\apps\catalog\models.py:194
 msgid "Extra price, sum"
 msgstr ""
 
-#: .\apps\catalog\models.py:178
+#: .\apps\catalog\models.py:195
 msgid "Selected by default"
 msgstr ""
 
-#: .\apps\catalog\models.py:181
+#: .\apps\catalog\models.py:198
 msgid "Product option"
 msgstr ""
 
-#: .\apps\catalog\models.py:182
+#: .\apps\catalog\models.py:199
 msgid "Product options"
 msgstr ""
 
-#: .\apps\catalog\models.py:210
+#: .\apps\catalog\models.py:223
 msgid "Show for option"
 msgstr ""
 
-#: .\apps\catalog\models.py:211
+#: .\apps\catalog\models.py:224
 msgid "The photo opens when the customer picks this option"
 msgstr ""
 
-#: .\apps\catalog\models.py:214
+#: .\apps\catalog\models.py:227
 #, python-format
 msgid "Wick, % from left"
 msgstr ""
 
-#: .\apps\catalog\models.py:214
+#: .\apps\catalog\models.py:227
 msgid "Where the flame burns on the photo"
 msgstr ""
 
-#: .\apps\catalog\models.py:216
+#: .\apps\catalog\models.py:229
 #, python-format
 msgid "Wick, % from top"
 msgstr ""
 
-#: .\apps\catalog\models.py:221
+#: .\apps\catalog\models.py:234
 msgid "Photos"
 msgstr ""
 
-#: .\apps\catalog\models.py:233
+#: .\apps\catalog\models.py:246
 msgid "Fill in both wick coordinates or leave both empty."
 msgstr ""
 
@@ -350,7 +359,7 @@ msgstr ""
 msgid "Delivery terms"
 msgstr ""
 
-#: .\apps\core\models.py:14 .\templates\catalog\detail.html:96
+#: .\apps\core\models.py:14 .\templates\catalog\detail.html:97
 msgid "Candle care"
 msgstr ""
 
@@ -416,15 +425,15 @@ msgstr ""
 msgid "%(amount)s sum"
 msgstr ""
 
-#: .\config\settings\base.py:89
+#: .\config\settings\base.py:94
 msgid "Uzbek"
 msgstr ""
 
-#: .\config\settings\base.py:89
+#: .\config\settings\base.py:94
 msgid "Russian"
 msgstr ""
 
-#: .\config\settings\base.py:89
+#: .\config\settings\base.py:94
 msgid "English"
 msgstr ""
 
@@ -516,15 +525,15 @@ msgstr ""
 msgid "Open basket"
 msgstr ""
 
-#: .\templates\cart\_contents.html:16 .\templates\catalog\detail.html:74
+#: .\templates\cart\_contents.html:16 .\templates\catalog\detail.html:75
 msgid "Decrease"
 msgstr ""
 
-#: .\templates\cart\_contents.html:17 .\templates\catalog\detail.html:75
+#: .\templates\cart\_contents.html:17 .\templates\catalog\detail.html:76
 msgid "Quantity"
 msgstr ""
 
-#: .\templates\cart\_contents.html:18 .\templates\catalog\detail.html:76
+#: .\templates\cart\_contents.html:18 .\templates\catalog\detail.html:77
 msgid "Increase"
 msgstr ""
 
@@ -582,7 +591,7 @@ msgstr ""
 msgid "Basket"
 msgstr ""
 
-#: .\templates\catalog\_card.html:6 .\templates\catalog\detail.html:80
+#: .\templates\catalog\_card.html:6 .\templates\catalog\detail.html:81
 msgid "Sold out"
 msgstr ""
 
@@ -596,7 +605,7 @@ msgstr ""
 msgid "Add “%(name)s” to basket"
 msgstr ""
 
-#: .\templates\catalog\_card.html:16 .\templates\catalog\detail.html:78
+#: .\templates\catalog\_card.html:16 .\templates\catalog\detail.html:79
 msgid "Add to basket"
 msgstr ""
 
@@ -688,29 +697,29 @@ msgstr ""
 msgid "Light the candle"
 msgstr ""
 
-#: .\templates\catalog\detail.html:89
+#: .\templates\catalog\detail.html:90
 msgid "Volume"
 msgstr ""
 
-#: .\templates\catalog\detail.html:89
+#: .\templates\catalog\detail.html:90
 #, python-format
 msgid "%(n)s ml"
 msgstr ""
 
-#: .\templates\catalog\detail.html:90
+#: .\templates\catalog\detail.html:91
 msgid "Burning time"
 msgstr ""
 
-#: .\templates\catalog\detail.html:90
+#: .\templates\catalog\detail.html:91
 #, python-format
 msgid "%(n)s h"
 msgstr ""
 
-#: .\templates\catalog\detail.html:95 .\templates\catalog\home.html:66
+#: .\templates\catalog\detail.html:96 .\templates\catalog\home.html:66
 msgid "Delivery"
 msgstr ""
 
-#: .\templates\catalog\detail.html:102
+#: .\templates\catalog\detail.html:103
 msgid "You may also like"
 msgstr ""
 

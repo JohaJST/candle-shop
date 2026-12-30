@@ -80,10 +80,16 @@ export function initProduct() {
     return Math.max(0, slides.findIndex((slide) => checked.includes(slide.dataset.option)));
   };
   const updateScent = () => {
-    const input = $$("input:checked", form).find((item) => item.dataset.scene);
+    const input = $$("input:checked", form).find((item) => item.dataset.scene || item.dataset.photo);
     const scene = input?.dataset.scene ?? "";
     if (scene === scent.dataset.scent && $("span", scent).textContent === (input?.dataset.name ?? "")) return;
-    scent.hidden = !scene;
+    const photo = $("img", scent);
+    const drawing = $("svg", scent);
+    const url = input?.dataset.photo ?? "";
+    scent.hidden = !input;
+    photo.hidden = !url;
+    if (url) photo.src = url;
+    drawing.toggleAttribute("hidden", Boolean(url) || !scene);
     scent.dataset.scent = scene;
     $("use", scent).setAttribute("href", `#scent-${scene}`);
     $("span", scent).textContent = input?.dataset.name ?? "";

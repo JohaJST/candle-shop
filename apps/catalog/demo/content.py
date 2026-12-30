@@ -247,7 +247,7 @@ PRODUCTS = [
             "Yangi mualliflik bezagi: tillarang quritilgan gullar pilik atrofida gulchambar qilib terilgan.\n\nTabiiy mum va butun xonaga yetadigan to‘yingan hid.\n\nShinam oqshomlar va sovg‘a uchun juda mos.",
             "Our new handmade decoration: golden dried flowers laid in a wreath around the wick.\n\nNatural wax and a rich scent that fills the room.\n\nPerfect for cosy evenings and as a gift.",
         ),
-        "images": [("golden-wreath", None, None, None)],
+        "images": [("golden-wreath", None, None, "flower:golden")],
         "options": [("flower", "golden", 0, True), *aromas("vanilla")],
     },
     {

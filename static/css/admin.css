@@ -19,6 +19,8 @@ html[data-theme="dark"] {
 }
 #site-name a { display: flex; align-items: center; gap: .6rem; }
 .ke-thumb { width: 48px; height: 60px; object-fit: cover; border-radius: 24px 24px 4px 4px; }
+.ke-round { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; }
+.form-row .ke-round { width: 120px; height: 120px; }
 .inline-group .ke-thumb { width: 64px; height: 80px; }
 
 /* Главная */

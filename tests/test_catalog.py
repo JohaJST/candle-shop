@@ -1,3 +1,6 @@
+from io import StringIO
+
+from django.core.management import call_command
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
@@ -93,7 +96,9 @@ class VariantPhotoTests(ShopTestCase):
         for product in Product.objects.prefetch_related("images", "options__value__group"):
             shown = {image.option_id for image in product.images.all()}
             for option in product.options.all():
-                if option.value.group.code != "aroma" and len(product.images.all()) > 1:
+                if option.value.group.code == "aroma":
+                    self.assertTrue(option.value.image, option)
+                else:
                     self.assertIn(option.value_id, shown, f"{product}: {option}")
 
     def test_page_starts_with_photo_and_scent_of_default_options(self):
@@ -102,6 +107,17 @@ class VariantPhotoTests(ShopTestCase):
         self.assertEqual(first.option, self.value(self.pinecone, "Пудровый"))
         self.assertContains(response, f'data-slide="0" data-option="{first.option_id}">')
         self.assertContains(response, 'data-scent="cinnamon"')
+        self.assertContains(response, f'data-photo="{self.value(self.pinecone, "Роза").image.url}"')
+
+    def test_scent_photos_fill_only_empty_values(self):
+        rose, cotton = self.value(self.pinecone, "Роза"), self.value(self.pinecone, "Свежий хлопок")
+        kept = cotton.image.name
+        type(rose).objects.filter(pk=rose.pk).update(image="")
+        call_command("add_scent_photos", stdout=StringIO())
+        rose.refresh_from_db()
+        cotton.refresh_from_db()
+        self.assertTrue(rose.image)
+        self.assertEqual(cotton.image.name, kept)
 
     def test_cart_shows_photo_of_chosen_colour(self):
         milk = self.value(self.pinecone, "Молочный")

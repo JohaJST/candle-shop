@@ -29,6 +29,7 @@ def product_option_changed(instance, raw=False, **kwargs):
         refresh_index(Product.objects.filter(pk=instance.product_id))
 
 
+@receiver(post_delete, sender=OptionValue)
 @receiver(post_delete, sender=ProductImage)
 def image_deleted(instance, **kwargs):
     if instance.image:

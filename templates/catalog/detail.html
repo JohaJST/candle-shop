@@ -26,7 +26,7 @@
         {% endfor %}
         {% with scent=product.selected_scent %}
         <div class="scent" data-scent="{{ scent.scene }}"{% if not scent %} hidden{% endif %} aria-hidden="true">
-          <svg><use href="#scent-{{ scent.scene }}"/></svg><span>{{ scent.name }}</span>
+          <img{% if scent.image %} src="{{ scent.image.url }}"{% else %} hidden{% endif %} width="160" height="160" alt=""><svg{% if scent.image %} hidden{% endif %}><use href="#scent-{{ scent.scene }}"/></svg><span>{{ scent.name }}</span>
         </div>
         {% endwith %}
       </div>
@@ -56,8 +56,9 @@
           <div class="choices">
             {% for option in entry.options %}
             <label class="choice choice--{{ entry.group.display }}">
-              <input type="radio" name="group_{{ entry.group.pk|stringformat:'d' }}" value="{{ option.value_id|stringformat:'d' }}" data-extra="{{ option.extra_price|stringformat:'d' }}" data-scene="{{ option.value.scene }}" data-name="{{ option.value.name }}"{% if option == entry.selected %} checked{% endif %}>
+              <input type="radio" name="group_{{ entry.group.pk|stringformat:'d' }}" value="{{ option.value_id|stringformat:'d' }}" data-extra="{{ option.extra_price|stringformat:'d' }}" data-scene="{{ option.value.scene }}" data-photo="{% if option.value.image %}{{ option.value.image.url }}{% endif %}" data-name="{{ option.value.name }}"{% if option == entry.selected %} checked{% endif %}>
               <span>
+                {% if option.value.image %}<img class="choice__photo" src="{{ option.value.image.url }}" width="40" height="40" alt="">{% endif %}
                 {% if option.value.color %}<svg class="dot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.500" fill="{{ option.value.color }}"/></svg>{% endif %}
                 <span class="choice__text">{{ option.value.name }}{% if option.value.note %}<small>{{ option.value.note }}</small>{% endif %}</span>
               </span>

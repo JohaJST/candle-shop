@@ -53,6 +53,10 @@ python -c "import secrets; print(secrets.token_urlsafe(64))"
 
 Шрифты Prata, Golos Text и Marck Script распространяются по лицензии SIL Open Font License.
 
+### Фото вариантов
+
+Фото аромата загружается в админке: Варианты → аромат → Фото. Команда `manage.py add_scent_photos` добавляет демо-фото ароматам без снимка, загруженные вами фото она не меняет.
+
 ### PythonAnywhere
 
 Бесплатного тарифа хватает. В консоли Bash:

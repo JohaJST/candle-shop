@@ -10,6 +10,11 @@ from .images import to_webp, upload_path, validate_image_format, validate_image_
 from .text import normalize
 
 LANGUAGE_CODES = [code for code, _name in settings.LANGUAGES]
+PHOTO_VALIDATORS = [
+    FileExtensionValidator(["jpg", "jpeg", "png", "webp"]),
+    validate_image_size,
+    validate_image_format,
+]
 PERCENT = [MinValueValidator(0), MaxValueValidator(100)]
 
 
@@ -73,6 +78,13 @@ class OptionValue(models.Model):
         choices=Scene,
         help_text=_("For scents: appears over the candle photo when the customer picks this option"),
     )
+    image = models.ImageField(
+        _("Photo"),
+        upload_to=upload_path,
+        blank=True,
+        validators=PHOTO_VALIDATORS,
+        help_text=_("Shown on the choice button and in the corner of the candle photo"),
+    )
     order = models.PositiveSmallIntegerField(_("Order"), default=0)
 
     class Meta:
@@ -82,6 +94,11 @@ class OptionValue(models.Model):
 
     def __str__(self):
         return f"{self.group.name}: {self.name}"
+
+    def save(self, *args, **kwargs):
+        if self.image and not self.image._committed:
+            self.image = to_webp(self.image)
+        super().save(*args, **kwargs)
 
 
 class ProductQuerySet(models.QuerySet):
@@ -143,8 +160,8 @@ class Product(models.Model):
 
     @cached_property
     def selected_scent(self):
-        """Вариант с рисунком, выбранный сразу при открытии страницы."""
-        return next((g["selected"].value for g in self.option_groups if g["selected"].value.scene), None)
+        """Вариант с фото или рисунком, выбранный сразу при открытии страницы."""
+        return next((g["selected"].value for g in self.option_groups if g["selected"].value.scene or g["selected"].value.image), None)
 
     @cached_property
     def min_price(self):
@@ -194,11 +211,7 @@ class ProductImage(models.Model):
         upload_to=upload_path,
         width_field="width",
         height_field="height",
-        validators=[
-            FileExtensionValidator(["jpg", "jpeg", "png", "webp"]),
-            validate_image_size,
-            validate_image_format,
-        ],
+        validators=PHOTO_VALIDATORS,
     )
     width = models.PositiveIntegerField(editable=False, default=0)
     height = models.PositiveIntegerField(editable=False, default=0)

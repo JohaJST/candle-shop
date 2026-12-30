@@ -196,12 +196,18 @@ class OptionGroupAdmin(PlainTitles, TranslationAdmin):
 @admin.register(OptionValue)
 class OptionValueAdmin(PlainTitles, ImportExportModelAdmin, TranslationAdmin):
     resource_classes = [OptionValueResource]
-    list_display = ("name", "group", "swatch", "scene", "order")
+    list_display = ("photo", "name", "group", "swatch", "order")
+    list_display_links = ("photo", "name")
     list_editable = ("order",)
     list_filter = ("group",)
     list_select_related = ("group",)
     search_fields = ("name_ru", "name_uz", "name_en", "group__name_ru")
-    fieldsets = ((None, {"fields": ("group", "color", "scene", "order")}), *language_fieldsets("name", "note"))
+    fieldsets = ((None, {"fields": ("group", "photo", "image", "color", "scene", "order")}), *language_fieldsets("name", "note"))
+    readonly_fields = ("photo",)
+
+    @admin.display(description=_("Preview"))
+    def photo(self, obj):
+        return format_html('<img src="{}" class="ke-round" alt="">', obj.image.url) if obj and obj.image else "—"
 
     @admin.display(description=_("Colour"))
     def swatch(self, obj):

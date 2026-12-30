@@ -17,6 +17,9 @@
 .scent::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 0 100%, rgb(24 10 8 / .72), transparent 48%), radial-gradient(circle at 100% 0, var(--tint), transparent 62%); animation: scent-in .9s ease both; }
 .scent svg { position: relative; width: clamp(4.5rem, 24%, 7.5rem); aspect-ratio: 1; fill: none; stroke: #f0cf9a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; animation: scent-grow 1s var(--ease) both; }
 .scent span { position: relative; padding-bottom: .6rem; font: 400 clamp(1.4rem, 2.4vw, 2rem)/1 var(--hand); text-shadow: 0 1px 12px rgb(20 8 4 / .7); animation: scent-in 1s .15s ease both; }
+.scent img { position: relative; width: clamp(4.5rem, 24%, 7rem); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 1px solid #f0cf9a; box-shadow: 0 0 0 5px rgb(24 10 8 / .45), 0 8px 24px rgb(10 4 2 / .5); animation: scent-grow 1s var(--ease) both; }
+.scent svg[hidden], .scent img[hidden] { display: none; }
+.scent img:not([hidden]) ~ span { padding: 0 0 1.4rem .6rem; }
 .scent[data-scent="vanilla"] { --tint: rgb(255 226 158 / .24); }
 .scent[data-scent="lavender"] { --tint: rgb(150 120 220 / .26); }
 .scent[data-scent="cinnamon"] { --tint: rgb(255 140 50 / .22); }

@@ -16,6 +16,12 @@ def translate(field, texts):
     return {f"{field}_ru": ru, f"{field}_uz": uz, f"{field}_en": en}
 
 
+def add_scent_photo(value):
+    with open(IMAGES / "scents" / f"{value.scene}.webp", "rb") as source:
+        value.image = File(source, name=f"{value.scene}.webp")
+        value.save()
+
+
 class Command(BaseCommand):
     help = "Заполняет пустую базу демо-каталогом KE Candles"
 
@@ -47,7 +53,7 @@ class Command(BaseCommand):
                 code=code, display=display, is_filter=is_filter, order=order, **translate("name", name)
             )
             for position, (key, (label, note, color)) in enumerate(items.items()):
-                values[code, key] = OptionValue.objects.create(
+                value = values[code, key] = OptionValue.objects.create(
                     group=group,
                     color=color,
                     scene=key if code == "aroma" else "",
@@ -55,6 +61,8 @@ class Command(BaseCommand):
                     **translate("name", label),
                     **translate("note", note),
                 )
+                if code == "aroma":
+                    add_scent_photo(value)
         return values
 
     def _product(self, order, data, categories, values):

@@ -48,6 +48,20 @@ class AdminTests(ShopTestCase):
         self.assertEqual(response.status_code, 302, getattr(response, "context", None) and response.context["errors"])
         self.assertEqual(self.pinecone.images.count(), 4)
 
+    def test_option_photo_is_uploaded_and_shown(self):
+        value = self.value(self.pinecone, "Молочный")
+        url = f"/admin/catalog/optionvalue/{value.pk}/change/"
+        data = {"group": value.group_id, "color": value.color, "scene": "", "order": 0}
+        data |= {f"name_{code}": "Молочный" for code in ("ru", "uz", "en")}
+        self.assertEqual(self.client.post(url, data | {"image": SimpleUploadedFile("a.jpg", b"<script>")}).status_code, 200)
+        buffer = BytesIO()
+        Image.new("RGB", (40, 40), "white").save(buffer, "PNG")
+        response = self.client.post(url, data | {"image": SimpleUploadedFile("a.png", buffer.getvalue())})
+        self.assertEqual(response.status_code, 302)
+        value.refresh_from_db()
+        self.assertTrue(value.image.name.endswith(".webp"))
+        self.assertContains(self.client.get("/admin/catalog/optionvalue/"), value.image.url)
+
     def product_form_data(self, product):
         page = self.client.get(f"/admin/catalog/product/{product.pk}/change/")
         data = {}
