@@ -18,15 +18,21 @@ export function initProduct() {
     lightButton.setAttribute("aria-pressed", lit);
     $("span", lightButton).textContent = lit ? lightButton.dataset.on : lightButton.dataset.off;
   };
+  /** Загружает фото слайда. Если прошлая попытка сорвалась, пробует ещё раз. */
+  const loadPhoto = async (slide) => {
+    const image = $("img", slide);
+    image.loading = "eager";
+    if (image.complete && !image.naturalWidth) image.src = image.src;
+    return image.decode().then(() => true, () => false);
+  };
   /** Меняет фото без вспышки: ждёт загрузки нового и плавно проявляет его поверх старого. */
   const showSlide = async (index) => {
     if (index === current || !slides[index]) return;
     const ticket = ++request;
     if (current >= 0) {
-      const image = $("img", slides[index]);
-      image.loading = "eager";
-      await image.decode().catch(() => {});
+      const loaded = await loadPhoto(slides[index]);
       if (ticket !== request) return; // покупатель уже выбрал другое
+      if (!loaded) return; // связь пропала: прежнее фото лучше пустого места
     }
     const lit = Boolean(flame?.lit);
     const previous = slides[current];
@@ -92,12 +98,10 @@ export function initProduct() {
     updateScent();
     showSlide(matchSlide(event.target));
   });
-  // Фото подгружаем заранее, когда покупатель только наводит курсор на вариант.
-  form.addEventListener("pointerover", (event) => {
-    const choice = event.target.closest(".choice");
-    const slide = choice && slides[slideOf($("input", choice).value)];
-    if (slide) $("img", slide).loading = "eager";
-  });
+  // Остальные фото загружаем сразу после страницы, чтобы выбор менял картинку мгновенно.
+  const preload = () => slides.forEach(loadPhoto);
+  if (document.readyState === "complete") preload();
+  else window.addEventListener("load", preload, { once: true });
   // Нажатие на миниатюру выбирает и сам вариант.
   thumbs.forEach((thumb, index) =>
     thumb.addEventListener("click", () => {
