@@ -127,6 +127,8 @@ AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = timedelta(hours=1)
 AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
 AXES_RESET_ON_SUCCESS = True
+AXES_CLIENT_IP_CALLABLE = "apps.core.client_ip.client_ip"
+PROXY_COUNT = 0  # сколько прокси стоит перед сайтом; на сервере задаётся в .env
 
 # --- Безопасность ---------------------------------------------------------
 SESSION_COOKIE_HTTPONLY = True

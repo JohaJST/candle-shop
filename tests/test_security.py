@@ -67,6 +67,17 @@ class SecurityTests(ShopTestCase):
         response = self.client.post("/admin/login/", {"username": "boss", "password": "right-password-1"})
         self.assertEqual(response.status_code, 429)
 
+    @override_settings(PROXY_COUNT=1)
+    def test_fake_address_does_not_help_to_guess_password(self):
+        get_user_model().objects.create_superuser("boss", "", "right-password-1")
+        for attempt in range(5):
+            response = self.client.post(
+                "/admin/login/",
+                {"username": "boss", "password": "wrong"},
+                headers={"x-forwarded-for": f"1.2.3.{attempt}, 203.0.113.7"},
+            )
+        self.assertEqual(response.status_code, 429)
+
 
 @override_settings(MEDIA_ROOT=MEDIA.name)
 class UploadTests(ShopTestCase):
